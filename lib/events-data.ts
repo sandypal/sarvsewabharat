@@ -1,8 +1,10 @@
 import aarti from "@/public/aarti.webp";
 import binakshiMahi from "@/public/Binakshi-Mahi.webp";
 import blood from "@/public/blood.jpg";
+import anshArora from "@/public/Ansh-arora.webp";
 import dimanshuRana from "@/public/Dimanshu-rana.webp";
-import gaurav from "@/public/GAURAV.png";
+import gaurav from "@/public/GAURAV.webp";
+import preetHanda from "@/public/PreetHanda.webp";
 import gurwinderSingh from "@/public/Gurwinder-singh.webp";
 import harmanKamboj from "@/public/Harman-kamboj.webp";
 import harshkamalKansal from "@/public/Harshkamal-kansal.webp";
@@ -378,6 +380,7 @@ export const initiativesData: Record<string, EventDetails> = {
         role: "CO-COORDINATOR",
         name: "ANSH ARORA",
         phone: "+91 83603 00070",
+        photo: anshArora,
         description:
           "Active co-coordinator supporting helpline management and voluntary blood donation drives.",
       },
@@ -385,6 +388,7 @@ export const initiativesData: Record<string, EventDetails> = {
         role: "CO-COORDINATOR",
         name: "PREET HANDA",
         phone: "+91 95012 38216",
+        photo: preetHanda,
         description:
           "Committed co-coordinator helping manage donor networks and rapid response coordination.",
       },
