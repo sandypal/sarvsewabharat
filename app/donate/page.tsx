@@ -383,11 +383,11 @@ function DonateFormContent() {
                                     <div className="flex flex-col gap-4">
                                         <div>
                                             <div className="text-[10px] uppercase tracking-[0.1em] text-primary-foreground/70 font-semibold mb-1">Account Number</div>
-                                            <div className="font-mono text-sm font-bold tracking-widest bg-black/10 px-2 py-1 rounded inline-block">1821239219918931</div>
+                                            <div className="font-mono text-sm font-bold tracking-widest bg-black/10 px-2 py-1 rounded inline-block">2501239279094770</div>
                                         </div>
                                         <div>
                                             <div className="text-[10px] uppercase tracking-[0.1em] text-primary-foreground/70 font-semibold mb-1">IFSC Code</div>
-                                            <div className="font-mono text-sm font-bold tracking-widest bg-black/10 px-2 py-1 rounded inline-block">AUBL000239</div>
+                                            <div className="font-mono text-sm font-bold tracking-widest bg-black/10 px-2 py-1 rounded inline-block">AUBL0002392</div>
                                         </div>
                                     </div>
                                 </div>

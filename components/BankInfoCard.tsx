@@ -20,11 +20,11 @@ export default function BankInfoCard() {
         </div>
         <div>
           <div className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground font-bold">Account Number</div>
-          <div className="mt-1 font-mono text-sm font-semibold text-foreground bg-muted px-2 py-1 rounded inline-block">1821239219918931</div>
+          <div className="mt-1 font-mono text-sm font-semibold text-foreground bg-muted px-2 py-1 rounded inline-block">2501239279094770</div>
         </div>
         <div>
           <div className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground font-bold">IFSC Code</div>
-          <div className="mt-1 font-mono text-sm font-semibold text-foreground bg-muted px-2 py-1 rounded inline-block">AUBL000239</div>
+          <div className="mt-1 font-mono text-sm font-semibold text-foreground bg-muted px-2 py-1 rounded inline-block">AUBL0002392</div>
         </div>
       </div>
     </div>
