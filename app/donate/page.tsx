@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
@@ -9,6 +9,7 @@ import { FormError, SelectField, TextAreaField, TextField } from "@/components/f
 import Registrations from "@/components/site/Registrations";
 import UpiCard from "@/components/site/UpiCard";
 import { Button } from "@/components/ui/button";
+import { track } from "@/lib/analytics";
 import { startDonation } from "@/lib/api";
 import { causes, isCause } from "@/lib/causes";
 import { site } from "@/lib/site";
@@ -30,6 +31,7 @@ function DonateForm({ initialCause }: { initialCause: string }) {
   const [errors, setErrors] = useState<Errors<Key>>({});
   const [failure, setFailure] = useState("");
   const [sending, setSending] = useState(false);
+  const started = useRef(false);
 
   const value = Number(amount);
   const validAmount = Number.isInteger(value) && value >= 1;
@@ -42,6 +44,13 @@ function DonateForm({ initialCause }: { initialCause: string }) {
       setErrors({ ...errors, [key]: undefined });
     },
   });
+
+  /** Counts a visitor once, when they first change anything in the form. */
+  const trackStart = () => {
+    if (started.current) return;
+    started.current = true;
+    track("donate_start");
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -67,6 +76,7 @@ function DonateForm({ initialCause }: { initialCause: string }) {
       amount: value,
     });
     if (result.ok && result.data.payment_url) {
+      track("payment_redirect", { cause, value, currency: "INR" });
       window.location.href = result.data.payment_url;
       return;
     }
@@ -79,7 +89,7 @@ function DonateForm({ initialCause }: { initialCause: string }) {
   };
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-7">
+    <form onSubmit={submit} onChange={trackStart} noValidate className="space-y-7">
       <fieldset>
         <legend className="text-2xl font-bold">Choose an amount</legend>
         <div className="mt-3 grid grid-cols-3 gap-2 sm:gap-3">

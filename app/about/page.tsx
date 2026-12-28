@@ -8,15 +8,15 @@ import PageHero from "@/components/site/PageHero";
 import VideoEmbed from "@/components/site/VideoEmbed";
 import { Button } from "@/components/ui/button";
 import { stats } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description: "Learn about Sarv Sewa Sashktikarn Sangthan — our story, mission, values and the volunteers powering a decade of community service across India.",
-  openGraph: {
-    title: "About Us | Sarv Sewa Sashktikarn Sangthan",
-    description: "A decade of service. 12,426 volunteers. One mission — a stronger, kinder, greener Bharat.",
-  },
-};
+  path: "/about/",
+  shareTitle: "About Us | Sarv Sewa Sashktikarn Sangthan",
+  shareDescription: "A decade of service. 12,426 volunteers. One mission — a stronger, kinder, greener Bharat.",
+});
 
 const values = [
   {
@@ -58,7 +58,7 @@ export default function AboutPage() {
     <>
       <PageHero
         title="From a circle of friends to a volunteer network"
-        intro="We began in 2014 with a cleanliness drive. We believe sport, service and sustainability are the roots of a confident society."
+        intro="We began in 2014 with a cleanliness drive and registered as a society on 14 May 2015. We believe sport, service and sustainability are the roots of a confident society."
       />
 
       <section className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:py-20">

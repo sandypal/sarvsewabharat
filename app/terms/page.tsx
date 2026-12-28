@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions",
-  description:
-    "Terms and conditions for using the Sarv Sewa Sashktikarn Sangthan website and making donations.",
+  ...pageMetadata({
+    title: "Terms & Conditions",
+    description: "Terms and conditions for using the Sarv Sewa Sashktikarn Sangthan website and making donations.",
+    path: "/terms/",
+  }),
   robots: { index: false, follow: true },
 };
 

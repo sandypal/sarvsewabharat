@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "Privacy policy outlining how Sarv Sewa Sashktikarn Sangthan collects, uses, and protects your personal data.",
+  ...pageMetadata({
+    title: "Privacy Policy",
+    description: "Privacy policy outlining how Sarv Sewa Sashktikarn Sangthan collects, uses, and protects your personal data.",
+    path: "/privacy/",
+  }),
   robots: { index: false, follow: true },
 };
 

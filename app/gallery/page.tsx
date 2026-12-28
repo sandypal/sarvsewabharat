@@ -4,11 +4,13 @@ import CtaBand from "@/components/site/CtaBand";
 import PageHero from "@/components/site/PageHero";
 import { Button } from "@/components/ui/button";
 import GalleryAlbums from "./GalleryAlbums";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Gallery",
   description: "Photos from runs, blood donation camps, plantation drives and education programmes by Sarv Sewa Sashktikarn Sangthan.",
-};
+  path: "/gallery/",
+});
 
 export default function GalleryPage() {
   return (

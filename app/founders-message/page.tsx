@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/site/PageHero";
 import { Button } from "@/components/ui/button";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Founder's Message",
   description: "A message from Sunil Pal, Founder of Sarv Sewa Sashktikarn Sangthan.",
-};
+  path: "/founders-message/",
+});
 
 const initiatives = [
   { title: "Shiksha Sankalp – One Lakh Students, One Lakh Smiles", text: "आर्थिक रूप से कमजोर एवं प्रतिभाशाली विद्यार्थियों को शिक्षा के अवसर और सहयोग उपलब्ध कराने का हमारा संकल्प।" },

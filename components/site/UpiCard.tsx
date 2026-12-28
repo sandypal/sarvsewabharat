@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Share2 } from "lucide-react";
 import CopyButton from "@/components/site/CopyButton";
 import { Button } from "@/components/ui/button";
+import { track } from "@/lib/analytics";
 import { site, upi } from "@/lib/site";
 
 export default function UpiCard() {
@@ -31,7 +32,7 @@ export default function UpiCard() {
     <section className="rounded-lg border border-border p-5 sm:p-6">
       <h3 className="text-xl font-bold">Donate by UPI</h3>
       <Button asChild className="mt-4 w-full md:hidden">
-        <a href={upi.link}>Open my UPI app</a>
+        <a href={upi.link} onClick={() => track("upi_click")}>Open my UPI app</a>
       </Button>
       <div className="mt-4 flex flex-wrap items-center gap-5">
         {/* eslint-disable-next-line @next/next/no-img-element */}

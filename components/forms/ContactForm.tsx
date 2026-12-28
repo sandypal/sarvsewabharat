@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FormError, SelectField, TextAreaField, TextField } from "@/components/forms/Field";
 import { Button } from "@/components/ui/button";
+import { track } from "@/lib/analytics";
 import { sendContactMessage } from "@/lib/api";
 import { checks, reportErrors, type Errors } from "@/lib/validate";
 
@@ -64,6 +65,7 @@ export default function ContactForm({ kind }: { kind: "contact" | "volunteer" })
       : form.message;
     const result = await sendContactMessage({ name, email, phone, message });
     if (result.ok) {
+      track(volunteer ? "volunteer_signup" : "contact_message");
       setStatus("sent");
       setForm(empty);
     } else {

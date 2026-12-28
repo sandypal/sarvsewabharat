@@ -53,7 +53,7 @@ function SuccessContent() {
             </h1>
             
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto">
-                Your donation will support the cause you chose. Keep the transaction ID below in case you need to contact us about it..
+                Your donation will support the cause you chose. Keep the transaction ID below in case you need to contact us about it.
             </p>
             
             {txnid && (

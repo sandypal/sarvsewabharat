@@ -7,13 +7,17 @@ import RecentEvents from "@/components/home/RecentEvents";
 import WhoWeAre from "@/components/home/WhoWeAre";
 import CtaBand from "@/components/site/CtaBand";
 import { Button } from "@/components/ui/button";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: {
-    absolute: "Sarv Sewa Sashktikarn Sangthan | NGO India — एक कदम मानवता की ओर",
-  },
-  description:
-    "Sarv Sewa Sashktikarn Sangthan is a registered NGO in India empowering communities through education, sports, health, blood donation drives, women empowerment, and environmental initiatives.",
+  ...pageMetadata({
+    title: "Sarv Sewa Sashktikarn Sangthan | NGO India — एक कदम मानवता की ओर",
+    description: "Sarv Sewa Sashktikarn Sangthan is a registered NGO in India empowering communities through education, sports, health, blood donation drives, women empowerment, and environmental initiatives.",
+    path: "/",
+    shareTitle: "Sarv Sewa Sashktikarn Sangthan | NGO India — एक कदम मानवता की ओर",
+    shareDescription: "Empowering communities through education, sports, health, and environmental initiatives across India. Join us in making a difference.",
+  }),
+  title: { absolute: "Sarv Sewa Sashktikarn Sangthan | NGO India — एक कदम मानवता की ओर" },
   keywords: [
     "NGO India",
     "Sarv Sewa Sashktikarn Sangthan",
@@ -26,17 +30,6 @@ export const metadata: Metadata = {
     "SSSS NGO",
     "Donate to NGO India",
   ],
-  openGraph: {
-    title: "Sarv Sewa Sashktikarn Sangthan | NGO India — एक कदम मानवता की ओर",
-    description:
-      "Empowering communities through education, sports, health, and environmental initiatives across India. Join us in making a difference.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Sarv Sewa Sashktikarn Sangthan | NGO India",
-    description:
-      "Empowering communities through education, sports, health, and environmental initiatives across India.",
-  },
 };
 
 export default function Home() {

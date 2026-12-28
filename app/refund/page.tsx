@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Refund & Cancellation Policy",
-  description:
-    "Refund and cancellation policy for donations made to Sarv Sewa Sashktikarn Sangthan.",
+  ...pageMetadata({
+    title: "Refund & Cancellation Policy",
+    description: "Refund and cancellation policy for donations made to Sarv Sewa Sashktikarn Sangthan.",
+    path: "/refund/",
+  }),
   robots: { index: false, follow: true },
 };
 

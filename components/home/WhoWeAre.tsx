@@ -44,7 +44,7 @@ export default function WhoWeAre() {
         <Reveal>
           <h2 className="text-3xl font-bold lg:text-4xl">Who we are</h2>
           <p className="mt-5">
-            {site.name} began in 2014 with a cleanliness drive. We believe sport, service and sustainability are the roots
+            {site.name} began in 2014 with a cleanliness drive and was registered as a society in May 2015. We believe sport, service and sustainability are the roots
             of a confident society.
           </p>
           <p className="mt-4">

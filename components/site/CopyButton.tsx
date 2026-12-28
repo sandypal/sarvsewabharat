@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { track } from "@/lib/analytics";
 
 export default function CopyButton({ value, label }: { value: string; label: string }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
@@ -10,6 +11,7 @@ export default function CopyButton({ value, label }: { value: string; label: str
     try {
       await navigator.clipboard.writeText(value);
       setState("copied");
+      track("copy_bank_details", { field: label });
     } catch {
       setState("failed");
     }

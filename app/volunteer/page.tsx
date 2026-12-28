@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import ContactForm from "@/components/forms/ContactForm";
 import PageHero from "@/components/site/PageHero";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Volunteer",
   description: "Volunteer with Sarv Sewa Sashktikarn Sangthan at runs, blood donation camps, school visits and skills workshops.",
-};
+  path: "/volunteer/",
+});
 
 export default function VolunteerPage() {
   return (

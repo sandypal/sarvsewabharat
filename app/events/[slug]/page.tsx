@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import GalleryLightbox from "@/components/GalleryLightbox";
 import { Button } from "@/components/ui/button";
 import { eventsData, eventsList, isUpcoming } from "@/lib/events-data";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return eventsList.map((event) => ({
@@ -25,26 +26,12 @@ export async function generateMetadata({
     };
   }
   const description = `${event.tagline}. ${event.description[0].slice(0, 140)}…`;
-  return {
+  return pageMetadata({
     title: event.title,
     description,
-    openGraph: {
-      title: `${event.title} | Sarv Sewa Sashktikarn Sangthan`,
-      description,
-      images: [
-        {
-          url: event.img.src,
-          alt: event.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${event.title} | Sarv Sewa Sashktikarn Sangthan`,
-      description,
-      images: [event.img.src],
-    },
-  };
+    path: `/events/${event.slug}/`,
+    image: { url: event.img.src, width: event.img.width, height: event.img.height, alt: event.title },
+  });
 }
 
 export default async function EventPage({

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function RegistrationPage() {
   return (
     <>
-      <PageHero title="Online team registration is closed" intro="To enter a team in Operation Sindoor, contact our coordinator." />
+      <PageHero title="Online team registration is closed" intro="Operation Sindoor 2.0 was held in October 2026. To ask about the next tournament, contact our coordinator." />
       <div className="mx-auto max-w-6xl px-5 py-10 text-lg sm:px-6 lg:py-16">
         <p className="max-w-2xl leading-relaxed">
           If you filled in the form on this page before, please call us to confirm that we have your team&apos;s details.

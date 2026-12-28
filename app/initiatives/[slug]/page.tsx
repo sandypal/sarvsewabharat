@@ -7,6 +7,7 @@ import InitiativeTeamSection from "@/components/initiatives/InitiativeTeamSectio
 import { Button } from "@/components/ui/button";
 import { isCause } from "@/lib/causes";
 import { initiativesData, initiativesList } from "@/lib/events-data";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return initiativesList.map((event) => ({
@@ -27,26 +28,12 @@ export async function generateMetadata({
     };
   }
   const description = `${event.tagline.replace(/\.$/, "")}. ${event.description[0].slice(0, 140)}…`;
-  return {
+  return pageMetadata({
     title: event.title,
     description,
-    openGraph: {
-      title: `${event.title} | Sarv Sewa Sashktikarn Sangthan`,
-      description,
-      images: [
-        {
-          url: event.img.src,
-          alt: event.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${event.title} | Sarv Sewa Sashktikarn Sangthan`,
-      description,
-      images: [event.img.src],
-    },
-  };
+    path: `/initiatives/${event.slug}/`,
+    image: { url: event.img.src, width: event.img.width, height: event.img.height, alt: event.title },
+  });
 }
 
 export default async function InitiativePage({

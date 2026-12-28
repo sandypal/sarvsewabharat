@@ -14,7 +14,7 @@ export const site = {
  * Every entry is shown on the homepage, donate page and footer.
  */
 export const registrations = [
-  { id: "society", title: "Registered NGO", text: "Under the Societies Registration Act, 1860 (2012)" },
+  { id: "society", title: "Registered NGO", text: "Societies Registration Act, 1860. Reg. No. 20150018393/67" },
   { id: "80g", title: "80G tax exempt", text: "Donations are eligible for an 80G tax deduction" },
   { id: "12a", title: "12A registered", text: "Under Section 12A of the Income Tax Act" },
   { id: "csr", title: "CSR-1 registered", text: "Ministry of Corporate Affairs, CSR00111802" },

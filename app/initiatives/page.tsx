@@ -4,15 +4,15 @@ import EventCard from "@/components/site/EventCard";
 import PageHero from "@/components/site/PageHero";
 import { Button } from "@/components/ui/button";
 import { initiativesList } from "@/lib/events-data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Initiatives & Programs",
   description: "Discover ongoing initiatives by Sarv Sewa Sashktikarn Sangthan — Shiksha Sankalp, Shakti Sankalp and more.",
-  openGraph: {
-    title: "Initiatives | Sarv Sewa Sashktikarn Sangthan",
-    description: "Support our ongoing programs. Find the cause that moves you.",
-  },
-};
+  path: "/initiatives/",
+  shareTitle: "Initiatives | Sarv Sewa Sashktikarn Sangthan",
+  shareDescription: "Support our ongoing programs. Find the cause that moves you.",
+});
 
 export default function InitiativesPage() {
   return (

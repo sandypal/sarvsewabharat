@@ -61,14 +61,14 @@ export const eventsData: Record<string, EventDetails> = {
     slug: "operation-sindoor-2",
     title: "Operation Sindoor 2.0",
     tag: "Cricket",
-    tagline: "The Biggest Community Cricket Tournament Returns",
+    tagline: "The second edition of our community cricket tournament",
     date: "October 2026",
     endDate: "2026-10-31",
     location: "Chandigarh",
     img: cricket,
     description: [
-      "Operation Sindoor 2.0 is back! Bigger and better. We are bringing the community together once again for an unforgettable cricket tournament.",
-      "Join us this October for a month of sportsmanship, thrilling matches, and neighbourhood pride.",
+      "Operation Sindoor 2.0 was the second edition of our community cricket tournament, held in Chandigarh in October 2026.",
+      "It brought local teams together for a month of sportsmanship and neighbourhood pride.",
     ],
     highlights: [
       "32 teams from across the state",

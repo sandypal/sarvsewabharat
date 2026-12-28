@@ -5,15 +5,15 @@ import EventCard from "@/components/site/EventCard";
 import PageHero from "@/components/site/PageHero";
 import { Button } from "@/components/ui/button";
 import { eventsList, isUpcoming } from "@/lib/events-data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Events",
   description: "Discover upcoming events by Sarv Sewa Sashktikarn Sangthan — marathons, cricket tournaments, blood donation camps, tree plantation drives and more.",
-  openGraph: {
-    title: "Events | Sarv Sewa Sashktikarn Sangthan",
-    description: "Run, play, donate, plant and celebrate with us. Explore our calendar of community events.",
-  },
-};
+  path: "/events/",
+  shareTitle: "Events | Sarv Sewa Sashktikarn Sangthan",
+  shareDescription: "Run, play, donate, plant and celebrate with us. Explore our calendar of community events.",
+});
 
 export default function EventsPage() {
   const upcoming = eventsList.filter((e) => isUpcoming(e));
