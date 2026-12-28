@@ -1,32 +1,28 @@
-import { Building2, CreditCard } from "lucide-react";
+import CopyButton from "@/components/site/CopyButton";
+import { bank } from "@/lib/site";
 
-export default function BankInfoCard() {
+const rows = [
+  { label: "Account name", value: bank.accountName, copy: true },
+  { label: "Account number", value: bank.accountNumber, copy: true },
+  { label: "IFSC code", value: bank.ifsc, copy: true },
+  { label: "Bank", value: bank.bankName, copy: false },
+];
+
+export default function BankInfoCard({ heading = "Donate by bank transfer" }: { heading?: string }) {
   return (
-    <div className="rounded-3xl bg-card border border-border shadow-elegant overflow-hidden mt-8">
-      <div className="bg-muted/50 p-5 border-b border-border flex items-center gap-3">
-        <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-          <Building2 className="h-4 w-4 text-primary" />
-        </div>
-        <h3 className="font-bold text-foreground">Offline Donations</h3>
-      </div>
-      <div className="p-5 space-y-4">
-        <div>
-          <div className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground font-bold">Account Name</div>
-          <div className="mt-1 font-semibold text-foreground">SARV SEWA SASHKTIKARN SANGTHAN</div>
-        </div>
-        <div>
-          <div className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground font-bold">Bank Name</div>
-          <div className="mt-1 font-semibold text-foreground">Au Small Finance Bank</div>
-        </div>
-        <div>
-          <div className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground font-bold">Account Number</div>
-          <div className="mt-1 font-mono text-sm font-semibold text-foreground bg-muted px-2 py-1 rounded inline-block">2501239279094770</div>
-        </div>
-        <div>
-          <div className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground font-bold">IFSC Code</div>
-          <div className="mt-1 font-mono text-sm font-semibold text-foreground bg-muted px-2 py-1 rounded inline-block">AUBL0002392</div>
-        </div>
-      </div>
-    </div>
+    <section className="rounded-lg border border-border p-5 sm:p-6">
+      <h3 className="text-xl font-bold">{heading}</h3>
+      <dl className="mt-3 divide-y divide-border">
+        {rows.map((row) => (
+          <div key={row.label} className="py-3">
+            <dt className="text-sm text-muted-foreground">{row.label}</dt>
+            <dd className="flex min-h-11 items-center justify-between gap-3 font-semibold tabular-nums">
+              <span className="min-w-0 break-words">{row.value}</span>
+              {row.copy && <CopyButton value={row.value} label={row.label.toLowerCase()} />}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }

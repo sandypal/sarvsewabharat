@@ -1,11 +1,15 @@
-import community from "@/public/community.jpg";
-import cricket from "@/public/cricket.jpg";
-import marathon from "@/public/marathon.jpg";
-import trees from "@/public/trees.jpg";
-import blood from "@/public/blood.jpg";
-import shikshaGal1 from "@/public/shiksha-gal-1.jpg";
-import shikshaGal2 from "@/public/shiksha-gal-2.jpg";
-import shikshaGal3 from "@/public/shiksha-gal-3.jpg";
+import blood from "@/assets/images/blood.webp";
+import cricket from "@/assets/images/cricket.webp";
+import runStartWide from "@/assets/images/run-start-wide.webp";
+import runStartLine from "@/assets/images/run-start-line.webp";
+import run4_1 from "@/assets/images/run4-1.webp";
+import run4_2 from "@/assets/images/run4-2.webp";
+import run4_3 from "@/assets/images/run4-3.webp";
+import run4_4 from "@/assets/images/run4-4.webp";
+import shikshaGal1 from "@/assets/images/shiksha-gal-1.webp";
+import shikshaGal2 from "@/assets/images/shiksha-gal-2.webp";
+import shikshaGal3 from "@/assets/images/shiksha-gal-3.webp";
+import trees from "@/assets/images/trees.webp";
 import { StaticImageData } from "next/image";
 
 export type Album = {
@@ -15,12 +19,21 @@ export type Album = {
     category: string;
     location: string;
     description: string;
-    volunteerCount: number;
-    coverImage: StaticImageData | string;
-    images: (StaticImageData | string)[];
+    volunteerCount?: number;
+    /** Only photos taken at this activity. Leave empty until you have some. */
+    images: StaticImageData[];
 };
 
 export const galleryData: Album[] = [
+    {
+        id: "run-for-sindhu-4",
+        title: "Run For Sindhu Marathon 4.0",
+        date: "2026",
+        category: "Events",
+        location: "Chandigarh",
+        description: "Runners, wheelchair participants and volunteers at the fourth edition of our annual run.",
+        images: [runStartWide, runStartLine, run4_2, run4_4, run4_1, run4_3],
+    },
     {
         id: "cleanliness-drive-2026",
         title: "Cleanliness Drive 2026",
@@ -29,8 +42,7 @@ export const galleryData: Album[] = [
         location: "Sector 17, Chandigarh",
         description: "Over 150 volunteers came together to clean the central plaza and surrounding areas, collecting over 500kg of waste and spreading awareness about waste segregation.",
         volunteerCount: 154,
-        coverImage: community,
-        images: [community, trees, marathon],
+        images: [],
     },
     {
         id: "blood-donation-camp",
@@ -40,8 +52,7 @@ export const galleryData: Album[] = [
         location: "PGIMER, Chandigarh",
         description: "A successful blood donation drive that collected over 200 units of blood for emergency trauma patients.",
         volunteerCount: 45,
-        coverImage: blood,
-        images: [blood, community],
+        images: [blood],
     },
     {
         id: "tree-plantation",
@@ -51,8 +62,7 @@ export const galleryData: Album[] = [
         location: "Sukhna Lake Park",
         description: "Planting 1,000 indigenous saplings to increase the green cover and fight urban pollution.",
         volunteerCount: 89,
-        coverImage: trees,
-        images: [trees, community, marathon],
+        images: [trees],
     },
     {
         id: "shiksha-sankalp-dist",
@@ -62,7 +72,6 @@ export const galleryData: Album[] = [
         location: "Government School, Mohali",
         description: "Distributed free textbooks and winter uniforms to over 500 deserving students.",
         volunteerCount: 32,
-        coverImage: shikshaGal1,
         images: [shikshaGal1, shikshaGal2, shikshaGal3],
     },
     {
@@ -73,19 +82,8 @@ export const galleryData: Album[] = [
         location: "Sector 16 Stadium",
         description: "Annual community cricket tournament bringing together 32 local teams for a month of sportsmanship.",
         volunteerCount: 120,
-        coverImage: cricket,
-        images: [cricket, marathon],
+        images: [cricket],
     }
 ];
 
-export const galleryCategories = [
-    "All",
-    "Community Work",
-    "Cleanliness Drives",
-    "Education",
-    "Environment",
-    "Health",
-    "Events",
-    "Volunteering",
-    "Campaigns"
-];
+export const galleryCategories = ["All", ...new Set(galleryData.map((a) => a.category))];

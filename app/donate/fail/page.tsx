@@ -14,9 +14,9 @@ function FailContent() {
             <div className="mx-auto h-24 w-24 rounded-full bg-red-100 flex items-center justify-center mb-6">
                 <XCircle className="h-12 w-12 text-red-600" />
             </div>
-            <h1 className="font-display text-3xl font-bold text-foreground">Payment Failed</h1>
+            <h1 className="font-display text-3xl font-bold text-foreground">Payment not completed</h1>
             <p className="mt-4 text-muted-foreground">
-                Unfortunately, your payment could not be processed at this time. Please try again or use a different payment method.
+                Try again, or donate by UPI or bank transfer instead. If money left your account, call us on +91 90563 33759 with the transaction ID.
             </p>
             {txnid && (
                 <div className="mt-6 p-4 bg-muted rounded-lg text-sm text-foreground/80 font-mono">

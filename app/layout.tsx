@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Poppins } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { DisableCopyRightClick } from "@/components/DisableCopyRightClick";
+import WhatsAppButton from "@/components/site/WhatsAppButton";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Hindi uses the same family; its files load only on pages that need them.
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -43,10 +40,10 @@ export const metadata: Metadata = {
     description: "Dedicated to empowering communities through education, sports, health, and environmental initiatives across India.",
     images: [
       {
-        url: "/logo.png",
-        width: 800,
-        height: 600,
-        alt: "Sarv Sewa Sashktikarn Sangthan Logo",
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Participants at the Run for Sindhu 4.0 start line",
       },
     ],
   },
@@ -54,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Sarv Sewa Sashktikarn Sangthan | NGO in India",
     description: "Dedicated to empowering communities through education, sports, health, and environmental initiatives across India.",
-    images: ["/logo.png"],
+    images: ["/og.jpg"],
   },
   robots: {
     index: true,
@@ -77,13 +74,21 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${poppins.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Header title="Sarv Sewa Sashktikarn Sangthan" />
-        {children}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-primary"
+        >
+          Skip to main content
+        </a>
+        <Header />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
         <Footer />
-        <DisableCopyRightClick />
+        <WhatsAppButton />
         <Script
           strategy="afterInteractive"
           src="https://www.googletagmanager.com/gtag/js?id=G-NC52FS996Y"

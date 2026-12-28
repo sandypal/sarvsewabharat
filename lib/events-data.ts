@@ -1,35 +1,35 @@
-import aarti from "@/public/aarti.webp";
-import binakshiMahi from "@/public/Binakshi-Mahi.webp";
-import blood from "@/public/blood.jpg";
-import anshArora from "@/public/Ansh-arora.webp";
-import dimanshuRana from "@/public/Dimanshu-rana.webp";
-import gaurav from "@/public/GAURAV.webp";
-import preetHanda from "@/public/PreetHanda.webp";
-import gurwinderSingh from "@/public/Gurwinder-singh.webp";
-import harmanKamboj from "@/public/Harman-kamboj.webp";
-import harshkamalKansal from "@/public/Harshkamal-kansal.webp";
-import intership from "@/public/intership.jpg";
-import jagchananSingh from "@/public/JAGCHANANSINGH.jpeg";
-import jobanSohi from "@/public/joban-sohi.webp";
-import jujharSingh from "@/public/Jujhar-singh.webp";
-import karanBatti from "@/public/karan-batti.jpg";
-import karanSama from "@/public/karan-sama.jpg";
-import kohinoor from "@/public/KOHINOOR.jpeg";
-import lifeSaversLogo from "@/public/life-savers-logo.jpg";
-import run4_1 from "@/public/run4_1.jpg";
-import run4_2 from "@/public/run4_2.png";
-import run4_3 from "@/public/run4_3.png";
-import run4_4 from "@/public/run4_4.png";
-import sansad from "@/public/sansad.jpg";
-import shakti from "@/public/shakti.png";
-import shikshaGal1 from "@/public/shiksha-gal-1.jpg";
-import shikshaGal2 from "@/public/shiksha-gal-2.jpg";
-import shikshaGal3 from "@/public/shiksha-gal-3.jpg";
-import shikshaGal4 from "@/public/shiksha-gal-4.jpg";
-import shiksha from "@/public/shiksha.png";
-import marathon from "@/public/sindhu.jpg";
-import cricket from "@/public/sindoor.jpg";
-import trees from "@/public/trees.jpg";
+import aarti from "@/assets/images/team-aarti.webp";
+import binakshiMahi from "@/assets/images/team-binakshi-mahi.webp";
+import blood from "@/assets/images/blood.webp";
+import anshArora from "@/assets/images/team-ansh-arora.webp";
+import dimanshuRana from "@/assets/images/team-dimanshu-rana.webp";
+import gaurav from "@/assets/images/team-gaurav.webp";
+import preetHanda from "@/assets/images/team-preethanda.webp";
+import gurwinderSingh from "@/assets/images/team-gurwinder-singh.webp";
+import harmanKamboj from "@/assets/images/team-harman-kamboj.webp";
+import harshkamalKansal from "@/assets/images/team-harshkamal-kansal.webp";
+import intership from "@/assets/images/poster-internship.webp";
+import jagchananSingh from "@/assets/images/team-jagchanansingh.webp";
+import jobanSohi from "@/assets/images/team-joban-sohi.webp";
+import jujharSingh from "@/assets/images/team-jujhar-singh.webp";
+import karanBatti from "@/assets/images/team-karan-batti.webp";
+import karanSama from "@/assets/images/team-karan-sama.webp";
+import kohinoor from "@/assets/images/team-kohinoor.webp";
+import lifeSaversLogo from "@/assets/images/life-savers-logo.webp";
+import run4_1 from "@/assets/images/run4-1.webp";
+import run4_2 from "@/assets/images/run4-2.webp";
+import run4_3 from "@/assets/images/run4-3.webp";
+import run4_4 from "@/assets/images/run4-4.webp";
+import sansad from "@/assets/images/poster-sansad.webp";
+import shakti from "@/assets/images/shakti.webp";
+import shikshaGal1 from "@/assets/images/shiksha-gal-1.webp";
+import shikshaGal2 from "@/assets/images/shiksha-gal-2.webp";
+import shikshaGal3 from "@/assets/images/shiksha-gal-3.webp";
+import shikshaGal4 from "@/assets/images/shiksha-gal-4.webp";
+import shiksha from "@/assets/images/shiksha.webp";
+import marathon from "@/assets/images/poster-run-for-sindhu.webp";
+import cricket from "@/assets/images/poster-operation-sindoor.webp";
+import runStartWide from "@/assets/images/run-start-wide.webp";
 
 import { StaticImageData } from "next/image";
 
@@ -38,16 +38,21 @@ export type EventDetails = {
   title: string;
   tag: string;
   tagline: string;
+  /** Shown to visitors, for example "October 2026". */
   date: string;
+  /** Last day of the event (YYYY-MM-DD). Decides upcoming vs past. */
+  endDate?: string;
   location: string;
   img: StaticImageData;
   description: string[];
   highlights: string[];
   contactEmail: string;
   contactPhone: string;
+  /** The programme's own website, if it has one. */
+  website?: string;
   gallery?: StaticImageData[];
-  pressReleases?: { title: string; date: string; url: string }[];
-  logo?: any;
+  pressReleases?: { title: string; date: string; url?: string }[];
+  logo?: StaticImageData;
   coordinators?: { role: string; name: string; phone: string; photo?: StaticImageData; description?: string }[];
 };
 
@@ -58,6 +63,7 @@ export const eventsData: Record<string, EventDetails> = {
     tag: "Cricket",
     tagline: "The Biggest Community Cricket Tournament Returns",
     date: "October 2026",
+    endDate: "2026-10-31",
     location: "Chandigarh",
     img: cricket,
     description: [
@@ -72,9 +78,8 @@ export const eventsData: Record<string, EventDetails> = {
     ],
     contactEmail: "info@sarvsewabharat.org",
     contactPhone: "+91-90563-33759",
-    gallery: [cricket, marathon],
     pressReleases: [
-      { title: "Operation Sindoor 2.0 Announced", date: "Sep 2026", url: "#" },
+      { title: "Operation Sindoor 2.0 Announced", date: "Sep 2026" },
     ],
   },
 
@@ -98,9 +103,8 @@ export const eventsData: Record<string, EventDetails> = {
     ],
     contactEmail: "info@sarvsewabharat.org",
     contactPhone: "+91-90563-33759",
-    gallery: [cricket, marathon, sansad],
     pressReleases: [
-      { title: "Operation Sindoor 1.0 Concludes", date: "Nov 2025", url: "#" },
+      { title: "Operation Sindoor 1.0 Concludes", date: "Nov 2025" },
     ],
   },
   "run-for-sindhu-1": {
@@ -123,13 +127,10 @@ export const eventsData: Record<string, EventDetails> = {
     ],
     contactEmail: "info@sarvsewabharat.org",
     contactPhone: "+91-90563-33759",
-    gallery: [marathon, blood, trees],
     pressReleases: [
       {
         title: "Run For Sindhu Marathon 1.0 Highlights",
-        date: "Dec 2023",
-        url: "#",
-      },
+        date: "Dec 2023" },
     ],
   },
   "run-for-sindhu-2": {
@@ -152,13 +153,10 @@ export const eventsData: Record<string, EventDetails> = {
     ],
     contactEmail: "info@sarvsewabharat.org",
     contactPhone: "+91-90563-33759",
-    gallery: [marathon, blood, trees],
     pressReleases: [
       {
         title: "Run For Sindhu Marathon 2.0 Highlights",
-        date: "Dec 2024",
-        url: "#",
-      },
+        date: "Dec 2024" },
     ],
   },
   "run-for-sindhu-3": {
@@ -181,13 +179,10 @@ export const eventsData: Record<string, EventDetails> = {
     ],
     contactEmail: "info@sarvsewabharat.org",
     contactPhone: "+91-90563-33759",
-    gallery: [marathon, blood, trees],
     pressReleases: [
       {
         title: "Run For Sindhu Marathon 3.0 Highlights",
-        date: "Dec 2025",
-        url: "#",
-      },
+        date: "Dec 2025" },
     ],
   },
   "run-for-sindhu-4": {
@@ -197,7 +192,7 @@ export const eventsData: Record<string, EventDetails> = {
     tag: "Marathon",
     tagline: "10K Marathon for Education",
     location: "Chandigarh",
-    img: marathon,
+    img: runStartWide,
     description: [
       "Run for Sindhu is our flagship annual marathon — a sunrise run through city streets in tribute to the resilience and spirit of Sindhu, a young girl whose story inspired our education fund.",
       "Every registration directly sponsors school supplies, uniforms and exam fees for underprivileged children in the Sangthan's adopted schools.",
@@ -214,9 +209,7 @@ export const eventsData: Record<string, EventDetails> = {
     pressReleases: [
       {
         title: "Run For Sindhu Marathon 4.0 Highlights",
-        date: "Dec 2026",
-        url: "#",
-      },
+        date: "Dec 2026" },
     ],
   },
   "sansad-darshan-yatra": {
@@ -227,7 +220,6 @@ export const eventsData: Record<string, EventDetails> = {
     date: "2024",
     location: "New Delhi",
     img: sansad,
-    gallery: [sansad, shiksha],
     description: [
       "Sansad Darshan Yatra is an educational excursion taking youth and community members to witness the vibrant democratic process at the Parliament of India.",
       "This initiative aims to inspire the next generation of leaders by giving them firsthand exposure to the nation's legislative heart.",
@@ -255,21 +247,23 @@ export const initiativesData: Record<string, EventDetails> = {
     location: "Pan-India (28 States, 8 UTs)",
     img: shiksha,
     description: [
-      "Shiksha Sankalp is the core education initiative of Sarv Sewa Sashktikarn Sangthan. We support deserving students through higher education fee assistance, scholarships, study material, books, stationery, mentorship, and academic support.",
-      "Education with purpose. Impact with dignity. We are committed to ensuring that every deserving child gets access to quality education without financial barriers.",
-      "Our Promise: Nurture dreams. Build confidence. Create pathways to opportunity. Every deserving student should be able to keep learning in a national mission rooted in access, inclusion, and social mobility.",
-      "We also invite Youth Leaders to become State Education Ambassadors, and corporate partners to join hands for measurable CSR education impact.",
+      "Shiksha Sankalp is the education initiative of Sarv Sewa Sashktikarn Sangthan. It supports deserving students with higher education fee assistance, scholarships, study material, books, stationery, mentorship and academic support.",
+      "Our goal is to help one lakh students across India. We work to remove the financial barriers to school and university, make sure deserving students do not drop out midway, and build confidence through one-to-one mentorship, career guidance and life skills.",
+      "We are appointing a State Education Ambassador for each of the 28 states and 8 union territories. Gold medalists, university toppers, research scholars and student leaders can apply to represent their state.",
+      "Companies, educational institutions and trusts can partner with us through CSR to fund higher education for deserving students.",
     ],
     highlights: [
-      "Higher Education & Scholarships",
-      "Books, Study Materials & Stationery",
-      "Career Guidance & Mentorship",
-      "Personality Growth & Life Skills",
-      "Rural Empowerment & Peer Support",
-      "Fully Compliant: 12A, 80G, CSR-1, NGO Darpan",
+      "Higher education: scholarships, fee assistance and university sponsorship",
+      "Books and material: study resources, stationery and essentials",
+      "Career guidance: mentorship and competitive exam preparation",
+      "Personality growth: confidence, leadership and communication",
+      "Rural empowerment: reaching talent beyond the big cities",
+      "Student community: peer network and alumni support",
+      "80G, 12A and CSR-1 registered (CSR00111802)",
     ],
     contactEmail: "info@sarvsewabharat.org",
     contactPhone: "+91-98551-09159",
+    website: "https://shikshasankalpbharat.com/",
     coordinators: [
       {
         role: "CONVENOR",
@@ -292,24 +286,29 @@ export const initiativesData: Record<string, EventDetails> = {
   },
   "shakti-sankalp": {
     slug: "shakti-sankalp",
-    title: "Shakti Sankalp (Women Empowerment & Skill Develoment)",
+    title: "Shakti Sankalp: Women Empowerment Mission",
     tag: "Empowerment",
-    tagline: "Empowering Women. Enabling Change. Inspiring Futures.",
+    tagline: "Empowering women, strengthening communities.",
     date: "Ongoing",
     location: "Various Locations",
     img: shakti,
     description: [
-      "Shakti Sankalp focuses on women empowerment and skill development, providing vocational training, financial literacy, and entrepreneurial support.",
-      "Our goal is to create a supportive ecosystem where women can learn, grow, and achieve financial independence.",
+      "Shakti Sankalp is a women empowerment mission that creates opportunities through education, vocational training, digital literacy, entrepreneurship, safety awareness and leadership development.",
+      "It encourages women to become educated, skilled, financially independent and confident members of society.",
+      "Our vision is an inclusive society where every woman has access to education, skills, safety, equal opportunities and the freedom to make independent decisions.",
+      "Courses include tailoring and sewing, beauty and wellness, computer and office skills, digital and financial literacy, and embroidery and handicrafts.",
     ],
     highlights: [
-      "Vocational courses in tailoring, crafts, and IT",
-      "Financial literacy and micro-finance guidance",
-      "Self-defense and confidence-building workshops",
-      "Networking events with successful women entrepreneurs",
+      "Shakti Shiksha: education for women and girls at every stage of life",
+      "Shakti Kaushal: job-ready vocational training",
+      "Shakti Udyam: help to start, run and grow a business",
+      "Shakti Suraksha: safety, legal rights and cyber safety",
+      "Shakti Digital: computers, online banking and digital payments",
+      "Shakti Netratva: leadership, public speaking and mentorship",
     ],
-    contactEmail: "info@sarvsewabharat.org",
+    contactEmail: "info@shaktisankalpbharat.com",
     contactPhone: "+91-90563-33759",
+    website: "https://shaktisankalpbharat.com/",
     coordinators: [
       {
         role: "CONVENOR",
@@ -474,5 +473,22 @@ export const initiativesData: Record<string, EventDetails> = {
   },
 };
 
-export const eventsList = Object.values(eventsData);
+/** Newest first. */
+export const eventsList = Object.values(eventsData).sort((a, b) =>
+  yearOf(b) === yearOf(a)
+    ? (b.endDate ?? "").localeCompare(a.endDate ?? "")
+    : yearOf(b) - yearOf(a),
+);
 export const initiativesList = Object.values(initiativesData);
+
+function yearOf(event: EventDetails) {
+  return Number(event.date.match(/\d{4}/)?.[0] ?? 0);
+}
+
+/**
+ * An event is upcoming only if it has an endDate that has not passed.
+ * Evaluated at build time, so rebuild the site after an event ends.
+ */
+export function isUpcoming(event: EventDetails, today = new Date()) {
+  return !!event.endDate && event.endDate >= today.toISOString().slice(0, 10);
+}

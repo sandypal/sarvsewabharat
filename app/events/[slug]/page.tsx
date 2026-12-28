@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
-import { eventsData, eventsList } from "@/lib/events-data";
-import BankInfoCard from "@/components/BankInfoCard";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import GalleryLightbox from "@/components/GalleryLightbox";
+import { Button } from "@/components/ui/button";
+import { eventsData, eventsList, isUpcoming } from "@/lib/events-data";
 
 export async function generateStaticParams() {
   return eventsList.map((event) => ({
@@ -53,126 +54,82 @@ export default async function EventPage({
 }) {
   const { slug } = await params;
   const event = eventsData[slug];
-
-  if (!event) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background px-6 text-center">
-        <div>
-          <h1 className="font-display text-4xl font-bold text-primary">Event not found</h1>
-          <p className="mt-3 text-muted-foreground">The event you're looking for doesn't exist.</p>
-          <Link href="/events" className="mt-6 inline-flex rounded-full bg-primary text-primary-foreground px-6 py-3 font-semibold hover:bg-primary/90 transition shadow-elegant">
-            Back to events
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  if (!event) notFound();
+  const upcoming = isUpcoming(event);
+  const press = event.pressReleases?.filter((pr) => pr.url) ?? [];
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* HERO */}
-      <section className="relative overflow-hidden min-h-[40vh] flex items-end">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={event.img}
-            alt={event.title}
-            fill
-            priority
-            className="object-cover"
-            placeholder="blur"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-primary/45" />
-        </div>
-        <div className="relative z-10 mx-auto max-w-5xl w-full px-6 py-16 lg:py-24 text-primary-foreground">
-          <span className="inline-flex items-center rounded-full bg-secondary text-secondary-foreground px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
-            {event.tag}
-          </span>
-          <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-7xl font-bold leading-[1.02]">{event.title}</h1>
-          <p className="mt-4 text-lg sm:text-xl text-white/85 max-w-3xl">{event.tagline}</p>
-        </div>
-      </section>
+    <div className="mx-auto max-w-6xl px-5 py-6 sm:px-6 lg:py-10">
+      <Link href="/events" className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">
+        All events
+      </Link>
+      <h1 className="mt-2 max-w-4xl text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">{event.title}</h1>
+      <p className="mt-3 max-w-3xl text-xl leading-relaxed">{event.tagline}</p>
+      <Image src={event.img} alt={`${event.title}, ${event.location}`} loading="eager" placeholder="blur" className="mt-6 max-h-[36rem] w-full rounded-lg object-cover" />
 
-      {/* DETAILS */}
-      <section className="mx-auto max-w-5xl px-6 py-16 lg:py-20">
-        <Link href="/events" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline mb-10 transition">
-          ← Back to all events
-        </Link>
-        
-        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-12 items-start">
-          <div>
-            <div className="text-xs uppercase tracking-[0.22em] text-accent font-semibold">About the event</div>
-            <h2 className="mt-3 font-display text-3xl lg:text-4xl font-bold text-foreground">What to expect</h2>
-            <div className="mt-6 space-y-5 text-foreground/85 leading-relaxed text-lg">
-              {event.description.map((p: string, i: number) => <p key={i}>{p}</p>)}
-            </div>
-
-            <h3 className="mt-12 font-display text-2xl font-bold text-foreground">Highlights</h3>
-            <ul className="mt-5 space-y-3">
-              {event.highlights.map((h: string) => (
-                <li key={h} className="flex gap-3 text-foreground/80 leading-relaxed">
-                  <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-accent shrink-0" />
-                  <span>{h}</span>
-                </li>
-              ))}
-            </ul>
-
-            {event.gallery && event.gallery.length > 0 && (
-              <GalleryLightbox images={event.gallery} />
-            )}
-
-            {event.pressReleases && event.pressReleases.length > 0 && (
-              <div className="mt-16">
-                <h3 className="font-display text-2xl font-bold text-foreground">Press Releases & News</h3>
-                <div className="mt-6 space-y-4">
-                  {event.pressReleases.map((pr: any, idx: number) => (
-                    <Link key={idx} href={pr.url} className="block group p-5 rounded-2xl border border-border bg-card hover:border-primary/30 transition shadow-sm hover:shadow-md">
-                      <div className="text-sm text-muted-foreground font-medium mb-1">{pr.date}</div>
-                      <div className="text-foreground font-semibold text-lg group-hover:text-primary transition">{pr.title}</div>
-                      <div className="mt-3 text-sm font-semibold text-primary flex items-center gap-1 group-hover:gap-2 transition-all">Read more <span>→</span></div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
+      <div className="mt-10 grid gap-12 lg:grid-cols-[1.7fr_1fr] lg:gap-16">
+        <div>
+          <div className="max-w-prose space-y-4 leading-7">
+            {event.description.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
           </div>
-
-          {/* SIDEBAR */}
-          <aside className="lg:sticky lg:top-28 self-start">
-            <div className="rounded-3xl bg-card border border-border shadow-elegant p-7">
-              <div className="space-y-5">
-                <InfoRow label="Date & Time" value={event.date} />
-                <InfoRow label="Location" value={event.location} />
-                <InfoRow label="Email" value={event.contactEmail} />
-                <InfoRow label="Phone" value={event.contactPhone} />
-              </div>
-
-              <Link
-                href="/contact"
-                className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-primary text-primary-foreground px-6 py-3.5 font-semibold hover:bg-primary/90 transition shadow-elegant"
-              >
-                Register Now
-              </Link>
-              <Link
-                href="/contact"
-                className="mt-3 inline-flex w-full items-center justify-center rounded-full bg-secondary text-secondary-foreground px-6 py-3.5 font-semibold hover:opacity-90 transition"
-              >
-                Contact Coordinator
-              </Link>
-            </div>
-            <BankInfoCard />
-          </aside>
+          <h2 className="mt-10 text-2xl font-bold">Highlights</h2>
+          <ul className="mt-3 divide-y divide-border border-y border-border text-lg">
+            {event.highlights.map((h) => (
+              <li key={h} className="py-3">{h}</li>
+            ))}
+          </ul>
+          {!!event.gallery?.length && <GalleryLightbox images={event.gallery} title={event.title} />}
+          {press.length > 0 && (
+            <section className="mt-12">
+              <h2 className="text-2xl font-bold">In the news</h2>
+              <ul className="mt-3 divide-y divide-border border-y border-border text-lg">
+                {press.map((pr) => (
+                  <li key={pr.title} className="py-3">
+                    <a href={pr.url} className="font-semibold text-primary underline underline-offset-4">{pr.title}</a>
+                    <span className="block text-base text-muted-foreground">{pr.date}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
-      </section>
+
+        <aside className="self-start rounded-lg border border-border p-5 sm:p-6 lg:sticky lg:top-28">
+          <dl className="space-y-4">
+            <Detail label="When">{event.date}</Detail>
+            <Detail label="Where">{event.location}</Detail>
+            <Detail label="Phone">
+              <a href={`tel:${event.contactPhone.replace(/[^+\d]/g, "")}`} className="text-primary underline underline-offset-4">{event.contactPhone}</a>
+            </Detail>
+            <Detail label="Email">
+              <a href={`mailto:${event.contactEmail}`} className="break-words text-primary underline underline-offset-4">{event.contactEmail}</a>
+            </Detail>
+          </dl>
+          <div className="mt-6 grid gap-3">
+            {upcoming ? (
+              <Button asChild>
+                <Link href="/contact">Ask about taking part</Link>
+              </Button>
+            ) : (
+              <p className="font-semibold">This event has ended.</p>
+            )}
+            <Button asChild variant={upcoming ? "outline" : "default"}>
+              <Link href="/volunteer">Volunteer at the next one</Link>
+            </Button>
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }
 
-function InfoRow({ label, value }: { label: string; value: string }) {
-  const isPhone = label === "Helpline" || label === "Phone";
+function Detail({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <div className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground font-semibold">{label}</div>
-      <div className={`mt-1 leading-relaxed ${isPhone ? "text-2xl font-black text-accent tracking-tight" : "text-foreground font-medium"}`}>{value}</div>
+      <dt className="text-base text-muted-foreground">{label}</dt>
+      <dd className="text-lg font-semibold">{children}</dd>
     </div>
   );
 }

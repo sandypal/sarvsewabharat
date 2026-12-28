@@ -1,18 +1,15 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:is(.dark *));
-
 /*
  * Design system definition.
  *
  * The @theme inline block maps CSS custom properties to Tailwind utility
  * classes (e.g. --color-primary -> bg-primary, text-primary).
  *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
+ * The :root block defines the actual color values.
  *
  * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 1. Add the variable to :root
  * 2. Register it in @theme inline as --color-<name>: var(--<name>)
  */
 
@@ -44,107 +41,173 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 :root {
-  --radius: 1rem;
-  --background: oklch(0.985 0.025 105);
-  --foreground: oklch(0.22 0.05 145);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.05 145);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.05 145);
-  --primary: oklch(0.42 0.13 145);
-  --primary-foreground: oklch(0.98 0.02 100);
-  --primary-glow: oklch(0.68 0.18 140);
-  --secondary: oklch(0.82 0.16 95);
-  --secondary-foreground: oklch(0.25 0.06 145);
-  --muted: oklch(0.95 0.03 110);
-  --muted-foreground: oklch(0.45 0.05 140);
-  --accent: #75AF40;
-  --accent-foreground: oklch(0.99 0 0);
-  --destructive: oklch(0.6 0.22 28);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.88 0.04 120);
-  --input: oklch(0.9 0.03 120);
-  --ring: oklch(0.42 0.13 145);
-  --chart-1: oklch(0.42 0.13 145);
-  --chart-2: oklch(0.68 0.18 140);
-  --chart-3: oklch(0.82 0.16 95);
-  --chart-4: #75AF40;
-  --chart-5: oklch(0.35 0.08 145);
-  --sidebar: oklch(0.985 0.025 105);
-  --sidebar-foreground: oklch(0.22 0.05 145);
-  --sidebar-primary: oklch(0.42 0.13 145);
-  --sidebar-primary-foreground: oklch(0.98 0.02 100);
-  --sidebar-accent: oklch(0.93 0.04 110);
-  --sidebar-accent-foreground: oklch(0.22 0.05 145);
-  --sidebar-border: oklch(0.88 0.04 120);
-  --sidebar-ring: oklch(0.42 0.13 145);
-
-  --gradient-hero: linear-gradient(135deg, oklch(0.32 0.1 145), oklch(0.5 0.16 142) 55%, oklch(0.78 0.16 95));
-  --gradient-band: linear-gradient(90deg, oklch(0.42 0.13 145), oklch(0.78 0.16 95));
-  --shadow-elegant: 0 24px 60px -24px oklch(0.32 0.1 145 / 0.4);
-  --shadow-glow: 0 0 80px oklch(0.68 0.18 140 / 0.35);
+  --radius: 0.5rem;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  /* The one accent: buttons, numbers and links. */
+  --primary: #15803d;
+  --primary-foreground: #ffffff;
+  --secondary: #f0fdf4;
+  --secondary-foreground: #14532d;
+  --muted: #f9fafb;
+  --muted-foreground: #4b5563;
+  --accent: #15803d;
+  --accent-foreground: #ffffff;
+  /* Background of the impact panel. */
+  --deep: #052e16;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --border: #e5e7eb;
+  --input: #868e9b;
+  --ring: #15803d;
 }
 
 @theme inline {
-  --color-primary-glow: var(--primary-glow);
-  --font-display: "Fraunces", "Georgia", serif;
-  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --color-deep: var(--deep);
+  --font-display: var(--font-poppins), system-ui, sans-serif;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
 }
 
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+/* Motion: entrances run once; only the leaf behind the photo and the small round photo keep moving. */
+@theme {
+  --animate-sway: sway 7s ease-in-out infinite alternate;
+  --animate-drift: drift 4s ease-in-out infinite alternate;
+  --animate-settle: settle 6s ease-out;
+
+  @keyframes sway {
+    from { rotate: -3deg; }
+    to { rotate: 4deg; }
+  }
+  @keyframes drift {
+    from { translate: 0 0; }
+    to { translate: 0 -12px; }
+  }
+  @keyframes settle {
+    from { scale: 1.08; }
+    to { scale: 1; }
+  }
+}
+
+[data-reveal="waiting"] {
+  opacity: 0;
+  translate: 0 28px;
+}
+
+[data-reveal="waiting"][data-effect="grow"] {
+  translate: 0 0;
+  scale: 0.92;
+}
+
+/* Photos in the programmes section unfold from the side that touches the stem. */
+[data-effect^="leaf"] {
+  transform-origin: left center;
+}
+
+[data-reveal="waiting"][data-effect^="leaf"] {
+  translate: 0 0;
+  scale: 0.45;
+  rotate: 14deg;
+}
+
+@media (min-width: 64rem) {
+  [data-effect="leaf-left"] {
+    transform-origin: right center;
+  }
+
+  [data-reveal="waiting"][data-effect="leaf-left"] {
+    rotate: -14deg;
+  }
+}
+
+/* Event panels grow up from their lower corner. */
+[data-effect="sprout"] {
+  transform-origin: left bottom;
+}
+
+[data-reveal="waiting"][data-effect="sprout"] {
+  translate: 0 0;
+  scale: 0.6;
+  rotate: -8deg;
+}
+
+@media (min-width: 64rem) {
+  .event-panels > li {
+    transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .event-panels .event-detail {
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .event-panels:not(:has(> li:hover, > li:focus-within)) > li:first-child,
+  .event-panels > li:hover,
+  .event-panels:not(:has(> li:hover)) > li:focus-within {
+    flex-grow: 2.2;
+
+    .event-detail {
+      opacity: 1;
+    }
+  }
+}
+
+/* Without scroll timelines, or with reduced motion, each photo row rests centred. */
+.photo-row {
+  translate: calc((100vw - 100%) / 2) 0;
+}
+
+@supports (animation-timeline: view()) {
+  .photo-row {
+    animation: glide linear both;
+    animation-timeline: view();
+  }
+
+  .photo-row-back {
+    animation-direction: reverse;
+  }
+}
+
+@keyframes glide {
+  from { translate: 0 0; }
+  to { translate: calc(100vw - 100%) 0; }
+}
+
+/* The stem follows the scroll. Browsers without scroll timelines show it fully grown. */
+@supports (animation-timeline: view()) {
+  .stem-grow {
+    animation: stem-grow linear both;
+    animation-timeline: view();
+    animation-range: cover 35vh cover calc(100% - 65vh);
+  }
+}
+
+@keyframes stem-grow {
+  from { clip-path: inset(0 -10% 100%); }
+  to { clip-path: inset(0 -10% 0); }
+}
+
+[data-reveal="shown"] {
+  transition:
+    opacity 0.7s ease-out var(--reveal-delay),
+    translate 0.7s ease-out var(--reveal-delay),
+    scale 0.7s ease-out var(--reveal-delay),
+    rotate 0.7s ease-out var(--reveal-delay);
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
+  }
+
+  html {
+    scroll-padding-top: 6rem;
   }
 
   body {
@@ -154,39 +217,36 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  @media (max-width: 768px) {
-    html {
-      font-size: 14px; /* Scales down all rem-based typography, margins, and paddings for mobile */
-    }
-  }
-
-  @media (max-width: 480px) {
-    html {
-      font-size: 13px; /* Scales down further for very small screens */
-    }
-  }
-
   h1,
   h2,
-  h3,
-  .font-display {
-    font-family: var(--font-display);
-    letter-spacing: -0.02em;
+  h3 {
+    text-wrap: balance;
   }
-}
 
-@utility bg-hero {
-  background-image: var(--gradient-hero);
-}
+  main p {
+    color: var(--muted-foreground);
+    line-height: 1.75;
+  }
 
-@utility bg-band {
-  background-image: var(--gradient-band);
-}
+  .on-dark p {
+    color: inherit;
+  }
 
-@utility shadow-elegant {
-  box-shadow: var(--shadow-elegant);
-}
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
 
-@utility shadow-glow {
-  box-shadow: var(--shadow-glow);
+  .on-dark :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }

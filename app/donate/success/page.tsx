@@ -3,18 +3,15 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle, Heart, Share2, MessageCircle, Copy } from "lucide-react";
-import { Suspense, useState, useEffect } from "react";
+import { Suspense, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { site } from "@/lib/site";
 
 function SuccessContent() {
     const searchParams = useSearchParams();
     const txnid = searchParams.get("txnid");
     const [copied, setCopied] = useState(false);
-    const [shareUrl, setShareUrl] = useState("");
-
-    useEffect(() => {
-        setShareUrl(window.location.origin + "/donate");
-    }, []);
+    const shareUrl = `${site.url}/donate/`;
 
     const shareMessage = "I just made a donation to support meaningful social initiatives across India! Join me in making a difference today.";
 
@@ -48,8 +45,7 @@ function SuccessContent() {
     return (
         <div className="text-center py-24 px-6 max-w-2xl mx-auto">
             <div className="relative mx-auto h-28 w-28 rounded-full bg-green-50 flex items-center justify-center mb-8 shadow-sm border border-green-100">
-                <div className="absolute inset-0 rounded-full animate-ping bg-green-100 opacity-20" />
-                <CheckCircle className="h-14 w-14 text-green-600 relative z-10" />
+                                <CheckCircle className="h-14 w-14 text-green-600 relative z-10" />
             </div>
             
             <h1 className="font-display text-4xl sm:text-5xl font-bold text-foreground mb-4">
@@ -57,7 +53,7 @@ function SuccessContent() {
             </h1>
             
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto">
-                Your generosity is a lifeline. Whether it provides a scholarship, a unit of blood, or supports grassroots sports, <strong className="text-foreground">your contribution today is changing lives</strong>.
+                Your donation will support the cause you chose. Keep the transaction ID below in case you need to contact us about it..
             </p>
             
             {txnid && (
@@ -69,17 +65,17 @@ function SuccessContent() {
             <div className="mt-12 bg-card border border-border shadow-elegant rounded-3xl p-8 lg:p-10 relative overflow-hidden">
                 <div className="absolute -top-12 -right-12 h-32 w-32 bg-primary/10 rounded-full blur-3xl" />
                 
-                <h3 className="font-display text-2xl font-bold flex items-center justify-center gap-2 mb-3">
-                    <Heart className="h-6 w-6 text-red-500 fill-red-500" /> Inspire Others to Give
-                </h3>
+                <h2 className="font-display text-2xl font-bold flex items-center justify-center gap-2 mb-3">
+                    <Heart className="h-6 w-6 text-red-500 fill-red-500" /> Ask a friend to give too
+                </h2>
                 <p className="text-sm text-muted-foreground mb-8">
-                    Good deeds grow when shared. Encourage your friends and family to join this movement by sharing your impact!
+                    Share our donation page with friends and family.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                     <Button 
                         onClick={handleWhatsAppShare}
-                        className="w-full sm:w-auto h-12 rounded-full px-6 bg-[#25D366] hover:bg-[#128C7E] text-white font-bold gap-2"
+                        className="w-full sm:w-auto h-12 rounded-full px-6 bg-[#0B6B5D] hover:bg-[#095a4e] text-white font-bold gap-2"
                     >
                         <MessageCircle className="h-4 w-4" /> Share on WhatsApp
                     </Button>
@@ -94,7 +90,7 @@ function SuccessContent() {
 
                     <Button 
                         onClick={handleCopy}
-                        variant="secondary"
+                        variant="outline"
                         className="w-full sm:w-auto h-12 rounded-full px-6 font-bold gap-2"
                     >
                         <Copy className="h-4 w-4" /> {copied ? "Copied!" : "Copy Text"}
@@ -105,7 +101,7 @@ function SuccessContent() {
             <div className="mt-12">
                 <Link
                     href="/"
-                    className="inline-flex items-center rounded-full bg-primary/10 text-primary px-8 py-3.5 text-sm font-bold hover:bg-primary hover:text-primary-foreground transition-colors shadow-sm"
+                    className="inline-flex items-center rounded-md border border-primary bg-background text-primary px-8 py-3.5 text-sm font-bold hover:bg-primary hover:text-primary-foreground transition-colors shadow-sm"
                 >
                     Return to Home
                 </Link>
