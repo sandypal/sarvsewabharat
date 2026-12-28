@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import CsrBand from "@/components/home/CsrBand";
 import Programs from "@/components/home/Programs";
 import Hero from "@/components/home/Hero";
 import PhotoStrip from "@/components/home/PhotoStrip";
@@ -38,6 +39,7 @@ export default function Home() {
       <Hero />
       <WhoWeAre />
       <Programs />
+      <CsrBand />
       <RecentEvents />
       <PhotoStrip />
       <CtaBand title="Be part of the change" text="Support a cause with a donation, or give a few hours of your time.">

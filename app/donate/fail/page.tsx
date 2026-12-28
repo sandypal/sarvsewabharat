@@ -1,52 +1,49 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { XCircle } from "lucide-react";
-import { Suspense } from "react";
+import UpiCard from "@/components/site/UpiCard";
+import { Button } from "@/components/ui/button";
+import { useLastDonation } from "@/lib/last-donation";
+import { site } from "@/lib/site";
 
-function FailContent() {
-    const searchParams = useSearchParams();
-    const txnid = searchParams.get("txnid");
-
-    return (
-        <div className="text-center py-20 px-6 max-w-lg mx-auto">
-            <div className="mx-auto h-24 w-24 rounded-full bg-red-100 flex items-center justify-center mb-6">
-                <XCircle className="h-12 w-12 text-red-600" />
-            </div>
-            <h1 className="font-display text-3xl font-bold text-foreground">Payment not completed</h1>
-            <p className="mt-4 text-muted-foreground">
-                Try again, or donate by UPI or bank transfer instead. If money left your account, call us on +91 90563 33759 with the transaction ID.
-            </p>
-            {txnid && (
-                <div className="mt-6 p-4 bg-muted rounded-lg text-sm text-foreground/80 font-mono">
-                    Transaction ID: {txnid}
-                </div>
-            )}
-            <div className="mt-10 flex gap-4 justify-center">
-                <Link
-                    href="/donate"
-                    className="inline-flex items-center rounded-full bg-primary text-primary-foreground px-8 py-3 text-sm font-semibold hover:bg-primary/90 transition shadow-elegant"
-                >
-                    Try Again
-                </Link>
-                <Link
-                    href="/"
-                    className="inline-flex items-center rounded-full border border-border bg-card text-foreground px-8 py-3 text-sm font-semibold hover:border-primary/50 transition"
-                >
-                    Home
-                </Link>
-            </div>
-        </div>
-    );
+function TransactionId() {
+  const txnid = useSearchParams().get("txnid");
+  if (!txnid) return null;
+  return (
+    <p className="mt-4 text-lg">
+      Transaction ID: <strong className="break-all text-foreground">{txnid}</strong>
+    </p>
+  );
 }
 
 export default function FailPage() {
-    return (
-        <div className="min-h-[70vh] flex items-center justify-center bg-background">
-            <Suspense fallback={<div>Loading...</div>}>
-                <FailContent />
-            </Suspense>
-        </div>
-    );
+  const last = useLastDonation();
+
+  return (
+    <div className="mx-auto grid max-w-5xl gap-12 px-5 py-14 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:py-20">
+      <div>
+        <h1 className="text-3xl font-bold leading-tight sm:text-4xl">Payment not completed</h1>
+        <p className="mt-4 text-lg">
+          {last ? "Try again with the same cause and amount, or give by UPI instead." : "Try again, or give by UPI instead."}
+        </p>
+        <Suspense fallback={null}>
+          <TransactionId />
+        </Suspense>
+        <Button asChild size="lg" className="mt-6">
+          <Link href={last ? `/donate?${last}` : "/donate"}>Try again</Link>
+        </Button>
+        <h2 className="mt-10 text-xl font-bold">Did money leave your account?</h2>
+        <p className="mt-2">
+          Call <a href={site.phoneHref} className="font-semibold text-primary underline underline-offset-4">{site.phone}</a> with the
+          transaction ID before you pay again.
+        </p>
+      </div>
+      <div>
+        <h2 className="mb-4 text-2xl font-bold">Give by UPI</h2>
+        <UpiCard />
+      </div>
+    </div>
+  );
 }

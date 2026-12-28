@@ -395,12 +395,12 @@ Dates assume approval by the end of December and timely content from the team.
 - [ ] `www` redirect, set at the host (rule below)
 - [x] Track `donate_start`, `payment_redirect`, `upi_click`, `copy_bank_details`, `volunteer_signup`, `contact_message` (in code, not deployed)
 - [ ] Track `purchase` (needs the payment API developer)
-- [ ] Track `csr_enquiry` (comes with the CSR form in Phase 1)
+- [x] Track `csr_enquiry` (in code, not deployed)
 - [ ] Set up Search Console and Bing; record the baseline
 - [x] Correct the ended Operation Sindoor 2.0 text
 - [ ] Correct unsupported claims, once the team confirms the figures
 - [x] Add the society registration number and May 2015 registration date
-- [ ] Add the 12A, 80G and NGO Darpan numbers after checking the certificates
+- [ ] Check the CSR-1, society, 12A, 80G and NGO Darpan numbers on `/csr/` and `/transparency/` against the certificates before deploying
 
 `purchase` must come from a payment confirmed by the backend. Opening the success page is not proof of payment.
 
@@ -417,20 +417,24 @@ RewriteRule ^ https://sarvsewabharat.org%{REQUEST_URI} [R=301,L]
 
 ### Phase 1: CSR launch (by 15 January)
 
-- [ ] `/csr/`, enquiry form and thank-you page
-- [ ] `/transparency/` with the documents available
+- [x] `/csr/`, enquiry form and thank-you page (in code, not deployed)
+- [x] `/transparency/` with registration details (in code, not deployed)
+- [ ] Add certificates, audited accounts, annual reports and governing body to `/transparency/`
 - [ ] CSR profile PDF and one-page notes for the first two projects
-- [ ] CSR links in header, footer, homepage and initiatives
+- [x] CSR links in header, footer, homepage and initiatives (in code, not deployed)
 - [ ] Begin outreach: 10 companies per week
-- [ ] Initiative fundraising panel; launch the Shiksha Sankalp campaign once its budget is approved
+- [x] Crowdfunding design on all four initiative pages (in code, not deployed)
+- [ ] Replace the sample campaigns in `lib/campaigns.ts` with approved figures; samples show only in the development preview
+- [ ] Launch the Shiksha Sankalp campaign once its budget is approved
 
 **Files:** new `app/csr/`, `app/transparency/`, `lib/csr-projects.ts`, `lib/campaigns.ts`, `components/forms/CsrForm.tsx`, `components/initiatives/FundraisingPanel.tsx`; edits to `lib/site.ts`, `Header.tsx`, `Footer.tsx`, `app/page.tsx`, initiative page.
 
 ### Phase 2: better donations (by 31 January)
 
-- [ ] Impact per amount, trust panel and donor questions
+- [x] Trust links and donor questions on the donate page (in code, not deployed)
+- [x] Impact per amount, shown when a cause has a published campaign (needs approved figures)
 - [ ] "Where needed most" (needs backend)
-- [ ] Better success and failed pages; Donate on event pages
+- [x] Better success and failed pages; Donate on event pages (in code, not deployed)
 - [ ] Receipt and thank-you messages (needs backend)
 - [ ] February–March year-end giving campaign
 - [ ] Prepare the second campaign, Shakti Sankalp; seek one matching-gift partner

@@ -13,4 +13,7 @@ export const causes = [
  * { value: "where-needed-most", ... } at the top of this list.
  */
 
+/** The cause an event page raises money for. Editions such as run-for-sindhu-3 share one cause. */
+export const causeForEvent = (slug: string) => causes.find((c) => slug.startsWith(c.value));
+
 export const isCause = (value: string | null) => causes.some((c) => c.value === value);

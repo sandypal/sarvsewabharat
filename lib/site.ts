@@ -20,6 +20,15 @@ export const registrations = [
   { id: "csr", title: "CSR-1 registered", text: "Ministry of Corporate Affairs, CSR00111802" },
 ] as const;
 
+/** Shown on the CSR and transparency pages. Check each number against its certificate. */
+export const credentials = [
+  { label: "CSR-1 registration", value: "CSR00111802" },
+  { label: "Society registration", value: "20150018393/67" },
+  { label: "NGO Darpan ID", value: "PB/2020/0254079" },
+  { label: "12A registration", value: "AAXAS8721JE2026101" },
+  { label: "80G registration", value: "AAXAS8721JE2026102" },
+];
+
 export const bank = {
   accountName: "SARV SEWA SASHKTIKARN SANGTHAN",
   bankName: "AU Small Finance Bank",

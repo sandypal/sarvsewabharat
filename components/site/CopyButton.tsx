@@ -4,14 +4,14 @@ import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { track } from "@/lib/analytics";
 
-export default function CopyButton({ value, label }: { value: string; label: string }) {
+export default function CopyButton({ value, label, event = "copy_bank_details" }: { value: string; label: string; event?: string }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(value);
       setState("copied");
-      track("copy_bank_details", { field: label });
+      track(event, { field: label });
     } catch {
       setState("failed");
     }

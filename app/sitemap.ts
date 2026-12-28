@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/founders-message/",
     "/initiatives/",
     ...initiativesList.map((i) => `/initiatives/${i.slug}/`),
+    "/csr/",
+    "/transparency/",
     "/events/",
     ...eventsList.map((e) => `/events/${e.slug}/`),
     "/gallery/",

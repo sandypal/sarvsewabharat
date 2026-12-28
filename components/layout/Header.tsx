@@ -13,6 +13,7 @@ const about = [
 ];
 const links = [
   { name: "Initiatives", href: "/initiatives" },
+  { name: "CSR", href: "/csr" },
   { name: "Events", href: "/events" },
   { name: "Gallery", href: "/gallery" },
   { name: "Contact", href: "/contact" },

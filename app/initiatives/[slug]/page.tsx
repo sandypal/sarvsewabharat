@@ -3,11 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import GalleryLightbox from "@/components/GalleryLightbox";
+import DonationCard, { donateHref } from "@/components/initiatives/DonationCard";
 import InitiativeTeamSection from "@/components/initiatives/InitiativeTeamSection";
 import { Button } from "@/components/ui/button";
-import { isCause } from "@/lib/causes";
+import { activeCampaign, percentRaised } from "@/lib/campaigns";
+import { isCsrProject } from "@/lib/csr-projects";
 import { initiativesData, initiativesList } from "@/lib/events-data";
 import { pageMetadata } from "@/lib/seo";
+import { rupees } from "@/lib/utils";
 
 export async function generateStaticParams() {
   return initiativesList.map((event) => ({
@@ -44,71 +47,119 @@ export default async function InitiativePage({
   const { slug } = await params;
   const event = initiativesData[slug];
   if (!event) notFound();
+  const campaign = activeCampaign(event.slug);
+  const name = event.title.split(":")[0];
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-6 sm:px-6 lg:py-10">
-      <Link href="/initiatives" className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">
-        All initiatives
-      </Link>
-      <h1 className="mt-2 max-w-4xl text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">{event.title}</h1>
-      <p className="mt-3 max-w-3xl text-xl leading-relaxed">{event.tagline}</p>
-      <Image src={event.img} alt={`${event.title}, ${event.location}`} loading="eager" placeholder="blur" className="mt-6 max-h-[36rem] w-full rounded-lg object-cover" />
+    <div className="mx-auto max-w-6xl px-5 pt-6 sm:px-6 lg:pt-10">
+      <div className="grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
+        <header>
+          <Link href="/initiatives" className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">
+            All initiatives
+          </Link>
+          <h1 className="mt-1 text-3xl font-bold leading-tight sm:text-4xl">{event.title}</h1>
+          <p className="mt-3 text-lg">{event.tagline}</p>
+          <Image
+            src={event.img}
+            alt={`${event.title}, ${event.location}`}
+            loading="eager"
+            placeholder="blur"
+            className="mt-6 aspect-video w-full rounded-xl rounded-tl-[4rem] rounded-br-[4rem] object-cover"
+          />
+        </header>
 
-      <div className="mt-10 grid gap-12 lg:grid-cols-[1.7fr_1fr] lg:gap-16">
-        <div>
-          <div className="max-w-prose space-y-4 leading-7">
-            {event.description.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-          <h2 className="mt-10 text-2xl font-bold">What we focus on</h2>
-          <ul className="mt-3 divide-y divide-border border-y border-border text-lg">
-            {event.highlights.map((h) => (
-              <li key={h} className="py-3">{h}</li>
-            ))}
-          </ul>
-          {!!event.gallery?.length && <GalleryLightbox images={event.gallery} title={event.title} />}
-        </div>
-
-        <aside className="self-start rounded-lg border border-border p-5 sm:p-6 lg:sticky lg:top-28">
-          {event.logo && <Image src={event.logo} alt={`${event.title} logo`} className="mb-4 size-24" />}
-          <dl className="space-y-4">
-            <Detail label="Status">{event.date}</Detail>
-            <Detail label="Where">{event.location}</Detail>
-            <Detail label="Phone">
-              <a href={`tel:${event.contactPhone.replace(/[^+\d]/g, "")}`} className="text-primary underline underline-offset-4">{event.contactPhone}</a>
-            </Detail>
-            <Detail label="Email">
-              <a href={`mailto:${event.contactEmail}`} className="break-words text-primary underline underline-offset-4">{event.contactEmail}</a>
-            </Detail>
-            {event.website && (
-              <Detail label="Website">
-                <a href={event.website} target="_blank" rel="noopener noreferrer" className="break-words text-primary underline underline-offset-4">
-                  {new URL(event.website).hostname}
-                </a>
-              </Detail>
-            )}
-          </dl>
-          <div className="mt-6 grid gap-3">
-            <Button asChild>
-              <Link href={isCause(event.slug) ? `/donate?cause=${event.slug}` : "/donate"}>Donate</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link href="/volunteer">Volunteer</Link>
-            </Button>
+        {/* On phones the card follows the photo; on wide screens it stays beside the story. */}
+        <aside className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div className="lg:sticky lg:top-24">
+            <DonationCard slug={event.slug} name={name} campaign={campaign} csr={isCsrProject(event.slug)} />
           </div>
         </aside>
+
+        <div className="lg:col-start-1">
+          <section>
+            <h2 className="text-2xl font-bold sm:text-3xl">About {name}</h2>
+            <div className="mt-4 max-w-prose space-y-4">
+              {event.description.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          </section>
+
+          {campaign && (
+            <section className="mt-12">
+              <h2 className="text-2xl font-bold sm:text-3xl">Where the money goes</h2>
+              <dl className="mt-4 divide-y divide-border border-y border-border text-lg">
+                {campaign.budget.map((b) => (
+                  <div key={b.item} className="flex justify-between gap-4 py-3">
+                    <dt>{b.item}</dt>
+                    <dd className="font-semibold tabular-nums">{rupees(b.amount)}</dd>
+                  </div>
+                ))}
+                <div className="flex justify-between gap-4 py-3 font-bold">
+                  <dt>Goal</dt>
+                  <dd className="tabular-nums">{rupees(campaign.goal)}</dd>
+                </div>
+              </dl>
+              <p className="mt-3">{campaign.surplus}</p>
+            </section>
+          )}
+
+          <section className="mt-12">
+            <h2 className="text-2xl font-bold sm:text-3xl">What we focus on</h2>
+            <ul className="mt-4 divide-y divide-border border-y border-border text-lg">
+              {event.highlights.map((h) => (
+                <li key={h} className="py-3">{h}</li>
+              ))}
+            </ul>
+          </section>
+
+          {!!event.gallery?.length && <GalleryLightbox images={event.gallery} title={event.title} />}
+
+          <section className="mt-12 flex flex-col gap-6 rounded-xl border border-border p-5 sm:flex-row sm:p-6">
+            {event.logo && <Image src={event.logo} alt={`${event.title} logo`} className="size-24 shrink-0" />}
+            <div>
+              <h2 className="text-2xl font-bold">Ask or take part</h2>
+              <p className="mt-2">Where we work: {event.location}</p>
+              <ul className="mt-1">
+                <li>
+                  <a href={`tel:${event.contactPhone.replace(/[^+\d]/g, "")}`} className={contactLink}>{event.contactPhone}</a>
+                </li>
+                <li>
+                  <a href={`mailto:${event.contactEmail}`} className={contactLink}>{event.contactEmail}</a>
+                </li>
+                {event.website && (
+                  <li>
+                    <a href={event.website} target="_blank" rel="noopener noreferrer" className={contactLink}>
+                      {new URL(event.website).hostname}
+                    </a>
+                  </li>
+                )}
+              </ul>
+              <Button asChild variant="outline" className="mt-3">
+                <Link href="/volunteer">Volunteer</Link>
+              </Button>
+            </div>
+          </section>
+        </div>
       </div>
+
       {!!event.coordinators?.length && <InitiativeTeamSection coordinators={event.coordinators} />}
+
+      {/* Stays in reach on phones. The space on the right is for the WhatsApp button. */}
+      <div className="sticky bottom-0 z-20 -mx-5 mt-14 flex items-center gap-4 border-t border-border bg-background py-3 pl-5 pr-22 sm:-mx-6 sm:pl-6 sm:pr-24 lg:hidden">
+        {campaign && (
+          <p className="shrink-0 text-sm leading-tight!">
+            <span className="block text-lg font-bold text-primary">{percentRaised(campaign)}%</span>
+            raised
+          </p>
+        )}
+        <Button asChild size="lg" className="flex-1">
+          <Link href={donateHref(event.slug)}>Donate</Link>
+        </Button>
+      </div>
+      <div className="hidden h-20 lg:block" />
     </div>
   );
 }
 
-function Detail({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <dt className="text-base text-muted-foreground">{label}</dt>
-      <dd className="text-lg font-semibold">{children}</dd>
-    </div>
-  );
-}
+const contactLink = "inline-flex min-h-11 items-center font-semibold break-all text-primary underline underline-offset-4";

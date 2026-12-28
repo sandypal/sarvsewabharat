@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import GalleryLightbox from "@/components/GalleryLightbox";
 import { Button } from "@/components/ui/button";
+import { causeForEvent } from "@/lib/causes";
 import { eventsData, eventsList, isUpcoming } from "@/lib/events-data";
 import { pageMetadata } from "@/lib/seo";
 
@@ -43,6 +44,7 @@ export default async function EventPage({
   const event = eventsData[slug];
   if (!event) notFound();
   const upcoming = isUpcoming(event);
+  const cause = causeForEvent(event.slug);
   const press = event.pressReleases?.filter((pr) => pr.url) ?? [];
 
   return (
@@ -102,7 +104,12 @@ export default async function EventPage({
             ) : (
               <p className="font-semibold">This event has ended.</p>
             )}
-            <Button asChild variant={upcoming ? "outline" : "default"}>
+            {cause && (
+              <Button asChild variant={upcoming ? "outline" : "default"}>
+                <Link href={`/donate?cause=${cause.value}`}>Donate to this cause</Link>
+              </Button>
+            )}
+            <Button asChild variant="outline">
               <Link href="/volunteer">Volunteer at the next one</Link>
             </Button>
           </div>

@@ -14,12 +14,14 @@ const groups = [
       { name: "Initiatives", href: "/initiatives" },
       { name: "Events", href: "/events" },
       { name: "Gallery", href: "/gallery" },
+      { name: "Transparency", href: "/transparency" },
     ],
   },
   {
     title: "Get involved",
     links: [
       { name: "Donate", href: "/donate" },
+      { name: "CSR partnerships", href: "/csr" },
       { name: "Volunteer", href: "/volunteer" },
       { name: "Contact us", href: "/contact" },
     ],
