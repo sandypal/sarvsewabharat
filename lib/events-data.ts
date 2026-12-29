@@ -36,6 +36,8 @@ import { StaticImageData } from "next/image";
 export type EventDetails = {
   slug: string;
   title: string;
+  /** Search result title and description. Without them, the page uses its title and text. */
+  seo?: { title: string; description: string };
   tag: string;
   tagline: string;
   /** Shown to visitors, for example "October 2026". */
@@ -239,6 +241,10 @@ export const eventsData: Record<string, EventDetails> = {
 export const initiativesData: Record<string, EventDetails> = {
   "shiksha-sankalp": {
     slug: "shiksha-sankalp",
+    seo: {
+      title: "Sponsor a Student's Education in India | Shiksha Sankalp",
+      description: "Shiksha Sankalp helps deserving students in India with fees, scholarships, books and mentoring. Donate, volunteer or fund the programme through CSR.",
+    },
     title: "Shiksha Sankalp: One Lakh Students, One Lakh Smiles",
     tag: "National Education Initiative",
     tagline:
@@ -286,6 +292,10 @@ export const initiativesData: Record<string, EventDetails> = {
   },
   "shakti-sankalp": {
     slug: "shakti-sankalp",
+    seo: {
+      title: "Women's Skill Training NGO in Punjab | Shakti Sankalp",
+      description: "Shakti Sankalp helps women learn tailoring, computer, digital and business skills and become financially independent. Donate or fund it through CSR.",
+    },
     title: "Shakti Sankalp: Women Empowerment Mission",
     tag: "Empowerment",
     tagline: "Empowering women, strengthening communities.",
@@ -330,6 +340,10 @@ export const initiativesData: Record<string, EventDetails> = {
   },
   "sarv-sewa-life-savers": {
     slug: "sarv-sewa-life-savers",
+    seo: {
+      title: "Blood Donors in Punjab and Chandigarh | Sarv Sewa",
+      description: "Need blood in Punjab or Chandigarh? Sarv Sewa Life Savers connects voluntary blood donors with patients. Call a coordinator, give blood or donate.",
+    },
     title: "Sarv Sewa Life Savers",
     tag: "Blood Donation",
     tagline: "Connecting Voluntary Blood Donors with Patients in Urgent Need",
@@ -411,6 +425,10 @@ export const initiativesData: Record<string, EventDetails> = {
   },
   "social-work-internship": {
     slug: "social-work-internship",
+    seo: {
+      title: "Social Work Internship in Chandigarh | Sarv Sewa",
+      description: "A social work internship for students in and around Chandigarh, with field experience, teamwork and leadership in real community projects.",
+    },
     title: "Social Work Internship Program",
     tag: "Internship",
     tagline: "Learn • Serve • Lead",
@@ -472,6 +490,13 @@ export const initiativesData: Record<string, EventDetails> = {
     ],
   },
 };
+
+/**
+ * The first three runs have the same text and no photos of their own, so search
+ * engines are pointed to the permanent page. Remove one once it has its own content.
+ */
+const sameAsMain = ["run-for-sindhu-1", "run-for-sindhu-2", "run-for-sindhu-3"];
+export const sharedPage = (slug: string) => (sameAsMain.includes(slug) ? "/run-for-sindhu/" : undefined);
 
 /** Newest first. */
 export const eventsList = Object.values(eventsData).sort((a, b) =>

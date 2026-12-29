@@ -5,11 +5,12 @@ import { notFound } from "next/navigation";
 import GalleryLightbox from "@/components/GalleryLightbox";
 import DonationCard, { donateHref } from "@/components/initiatives/DonationCard";
 import InitiativeTeamSection from "@/components/initiatives/InitiativeTeamSection";
+import { BreadcrumbJsonLd } from "@/components/site/JsonLd";
 import { Button } from "@/components/ui/button";
 import { activeCampaign, percentRaised } from "@/lib/campaigns";
 import { isCsrProject } from "@/lib/csr-projects";
 import { initiativesData, initiativesList } from "@/lib/events-data";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, shorten } from "@/lib/seo";
 import { rupees } from "@/lib/utils";
 
 export async function generateStaticParams() {
@@ -30,13 +31,14 @@ export async function generateMetadata({
       title: "Initiative Not Found",
     };
   }
-  const description = `${event.tagline.replace(/\.$/, "")}. ${event.description[0].slice(0, 140)}…`;
-  return pageMetadata({
+  const description = `${event.tagline.replace(/\.$/, "")}. ${event.description[0]}`;
+  const page = pageMetadata({
     title: event.title,
-    description,
+    description: event.seo?.description ?? shorten(description),
     path: `/initiatives/${event.slug}/`,
     image: { url: event.img.src, width: event.img.width, height: event.img.height, alt: event.title },
   });
+  return event.seo ? { ...page, title: { absolute: event.seo.title } } : page;
 }
 
 export default async function InitiativePage({
@@ -52,6 +54,7 @@ export default async function InitiativePage({
 
   return (
     <div className="mx-auto max-w-6xl px-5 pt-6 sm:px-6 lg:pt-10">
+      <BreadcrumbJsonLd trail={[{ name: "Initiatives", path: "/initiatives/" }, { name, path: `/initiatives/${event.slug}/` }]} />
       <div className="grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
         <header>
           <Link href="/initiatives" className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">
@@ -64,6 +67,7 @@ export default async function InitiativePage({
             alt={`${event.title}, ${event.location}`}
             loading="eager"
             placeholder="blur"
+            sizes="(min-width: 64rem) 43rem, 100vw"
             className="mt-6 aspect-video w-full rounded-xl rounded-tl-[4rem] rounded-br-[4rem] object-cover"
           />
         </header>
@@ -116,7 +120,7 @@ export default async function InitiativePage({
           {!!event.gallery?.length && <GalleryLightbox images={event.gallery} title={event.title} />}
 
           <section className="mt-12 flex flex-col gap-6 rounded-xl border border-border p-5 sm:flex-row sm:p-6">
-            {event.logo && <Image src={event.logo} alt={`${event.title} logo`} className="size-24 shrink-0" />}
+            {event.logo && <Image src={event.logo} alt={`${event.title} logo`} sizes="6rem" className="size-24 shrink-0" />}
             <div>
               <h2 className="text-2xl font-bold">Ask or take part</h2>
               <p className="mt-2">Where we work: {event.location}</p>

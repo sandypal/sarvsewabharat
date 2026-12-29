@@ -53,7 +53,7 @@ export default function Lightbox({
           </button>
         </div>
         <div className="relative min-h-0 flex-1">
-          <Image src={images[index]} alt={`${title}, photo ${index + 1} of ${images.length}`} fill className="object-contain" />
+          <Image src={images[index]} alt={`${title}, photo ${index + 1} of ${images.length}`} fill sizes="100vw" className="object-contain" />
         </div>
         {children && <div className="mx-auto w-full max-w-3xl px-4 pt-4">{children}</div>}
         {images.length > 1 && (

@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Contact Us",
-    description: "Get in touch with Sarv Sewa Sashktikarn Sangthan. Call us at +91-90563-33759 or email info@sarvsewabharat.org. Located at House No- 708, Street No 18, Ambedkar Nagar, Giaspura, Ludhiana - 141016, Punjab, India.",
+    description: "Call +91 90563 33759, email or message Sarv Sewa Sashktikarn Sangthan in Giaspura, Ludhiana, Punjab, about donating, volunteering or CSR.",
     path: "/contact/",
     shareTitle: "Contact Us | Sarv Sewa Sashktikarn Sangthan",
     shareDescription: "Have questions or want to get involved? Reach out to us — call, email, or fill in our contact form.",

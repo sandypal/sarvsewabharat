@@ -178,6 +178,7 @@ export default function InitiativeTeamSection({ coordinators }: InitiativeTeamSe
                       src={c.photo}
                       alt={c.name}
                       fill
+                      sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 50vw, 100vw"
                       className="object-cover object-center"
                     />
                   ) : (
@@ -354,6 +355,7 @@ export default function InitiativeTeamSection({ coordinators }: InitiativeTeamSe
                                 src={c.photo}
                                 alt={c.name}
                                 fill
+                                sizes="2.75rem"
                                 className="object-cover object-top"
                               />
                             ) : (

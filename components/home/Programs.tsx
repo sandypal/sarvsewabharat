@@ -99,6 +99,7 @@ export default function Programs() {
                         src={img}
                         alt={alt}
                         placeholder="blur"
+                        sizes="(min-width: 64rem) 32rem, 85vw"
                         className="aspect-[3/2] w-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>

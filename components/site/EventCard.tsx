@@ -7,7 +7,7 @@ export default function EventCard({ item, href }: { item: EventDetails; href: st
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-lg">
       <div className="overflow-hidden">
-        <Image src={item.img} alt="" placeholder="blur" className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        <Image src={item.img} alt="" placeholder="blur" sizes="(min-width: 64rem) 34rem, (min-width: 40rem) 50vw, 100vw" className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105" />
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-lg font-semibold leading-snug">

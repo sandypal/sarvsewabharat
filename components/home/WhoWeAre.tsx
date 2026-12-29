@@ -23,6 +23,7 @@ export default function WhoWeAre() {
             src={startLine}
             alt="Runners and wheelchair participants with the Indian flag at Run for Sindhu 4.0"
             placeholder="blur"
+            sizes="(min-width: 36rem) 50rem, 150vw"
             className="size-full object-cover object-[50%_80%] transition-transform duration-700 group-hover:scale-105"
           />
         </div>
@@ -30,6 +31,7 @@ export default function WhoWeAre() {
           src={volunteers}
           alt="Young volunteers in blue shirts at the marathon start line"
           placeholder="blur"
+          sizes="17rem"
           className="animate-drift absolute bottom-0 right-0 size-32 rounded-full border-4 border-white object-cover shadow-xl sm:size-44"
         />
         <p className="absolute left-0 top-0 rounded-2xl bg-primary px-5 py-3 text-center text-sm font-medium text-white! shadow-xl sm:px-6 sm:py-4">

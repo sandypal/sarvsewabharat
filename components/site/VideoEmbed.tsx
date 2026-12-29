@@ -19,7 +19,7 @@ export default function VideoEmbed({ id, title, poster }: { id: string; title: s
         />
       ) : (
         <button type="button" onClick={() => setPlaying(true)} className="absolute inset-0 cursor-pointer">
-          <Image src={poster} alt="" fill className="object-cover" />
+          <Image src={poster} alt="" fill sizes="(min-width: 72rem) 69rem, 100vw" className="object-cover" />
           <span className="absolute bottom-4 left-4 inline-flex min-h-13 items-center gap-2 rounded-md bg-white px-5 text-lg font-semibold text-black sm:bottom-6 sm:left-6">
             <Play className="size-5 fill-current" aria-hidden /> Play video
           </span>

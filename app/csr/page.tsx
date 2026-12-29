@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import CsrForm from "@/components/forms/CsrForm";
+import { BreadcrumbJsonLd } from "@/components/site/JsonLd";
 import { Button } from "@/components/ui/button";
 import { csrProjects } from "@/lib/csr-projects";
 import { pageMetadata } from "@/lib/seo";
@@ -63,6 +64,7 @@ const questions = [
 export default function CsrPage() {
   return (
     <>
+      <BreadcrumbJsonLd trail={[{ name: "CSR partnerships", path: "/csr/" }]} />
       <section className="bg-secondary">
         <div className="mx-auto max-w-4xl px-5 py-14 text-center sm:px-6 lg:py-20">
           <p className="font-semibold text-primary">CSR partnerships</p>
@@ -103,7 +105,7 @@ export default function CsrPage() {
         <ul className="mt-8 grid gap-6 lg:grid-cols-3">
           {csrProjects.map((p) => (
             <li key={p.slug} className="flex flex-col overflow-hidden rounded-xl border border-border">
-              <Image src={p.img} alt="" placeholder="blur" className="aspect-video w-full object-cover" />
+              <Image src={p.img} alt="" placeholder="blur" sizes="(min-width: 64rem) 24rem, 100vw" className="aspect-video w-full object-cover" />
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <p className="text-sm font-semibold text-primary">{p.area}</p>
                 <h3 className="mt-1 text-2xl font-bold">{p.name}</h3>

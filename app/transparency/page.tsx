@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CtaBand from "@/components/site/CtaBand";
+import { BreadcrumbJsonLd } from "@/components/site/JsonLd";
 import PageHero from "@/components/site/PageHero";
 import { Button } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/seo";
@@ -26,6 +27,7 @@ export default function TransparencyPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd trail={[{ name: "Transparency", path: "/transparency/" }]} />
       <PageHero title="Transparency" intro="Our registrations, and how to ask us for documents or raise a concern." />
       <div className="mx-auto max-w-3xl space-y-14 px-5 py-14 sm:px-6 lg:py-20">
         <section>

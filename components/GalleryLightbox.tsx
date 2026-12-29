@@ -19,7 +19,7 @@ export default function GalleryLightbox({ images, title }: { images: StaticImage
             aria-label={`Open photo ${i + 1} of ${images.length}`}
             className="cursor-pointer overflow-hidden rounded-lg"
           >
-            <Image src={img} alt="" placeholder="blur" className="aspect-[4/3] w-full object-cover" />
+            <Image src={img} alt="" placeholder="blur" sizes="(min-width: 64rem) 21rem, 50vw" className="aspect-[4/3] w-full object-cover" />
           </button>
         ))}
       </div>

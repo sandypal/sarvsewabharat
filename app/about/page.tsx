@@ -66,6 +66,7 @@ export default function AboutPage() {
           src={startLine}
           alt="Participants with the Indian flag at the Run for Sindhu 4.0 start line"
           placeholder="blur"
+          sizes="(min-width: 64rem) 50rem, 100vw"
           className="aspect-[4/3] w-full rounded-lg object-cover object-[50%_75%] lg:aspect-auto lg:h-full"
         />
         <div className="leading-7">

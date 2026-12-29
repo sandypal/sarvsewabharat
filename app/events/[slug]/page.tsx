@@ -3,10 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import GalleryLightbox from "@/components/GalleryLightbox";
+import { BreadcrumbJsonLd } from "@/components/site/JsonLd";
 import { Button } from "@/components/ui/button";
 import { causeForEvent } from "@/lib/causes";
-import { eventsData, eventsList, isUpcoming } from "@/lib/events-data";
-import { pageMetadata } from "@/lib/seo";
+import { eventsData, eventsList, isUpcoming, sharedPage } from "@/lib/events-data";
+import { pageMetadata, shorten } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return eventsList.map((event) => ({
@@ -26,11 +27,12 @@ export async function generateMetadata({
       title: "Event Not Found",
     };
   }
-  const description = `${event.tagline}. ${event.description[0].slice(0, 140)}…`;
+  const description = `${event.tagline}. ${event.description[0]}`;
   return pageMetadata({
     title: event.title,
-    description,
+    description: shorten(description),
     path: `/events/${event.slug}/`,
+    canonical: sharedPage(event.slug),
     image: { url: event.img.src, width: event.img.width, height: event.img.height, alt: event.title },
   });
 }
@@ -49,12 +51,13 @@ export default async function EventPage({
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-6 sm:px-6 lg:py-10">
+      <BreadcrumbJsonLd trail={[{ name: "Events", path: "/events/" }, { name: event.title, path: `/events/${event.slug}/` }]} />
       <Link href="/events" className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">
         All events
       </Link>
       <h1 className="mt-2 max-w-4xl text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">{event.title}</h1>
       <p className="mt-3 max-w-3xl text-xl leading-relaxed">{event.tagline}</p>
-      <Image src={event.img} alt={`${event.title}, ${event.location}`} loading="eager" placeholder="blur" className="mt-6 max-h-[36rem] w-full rounded-lg object-cover" />
+      <Image src={event.img} alt={`${event.title}, ${event.location}`} loading="eager" placeholder="blur" sizes="(min-width: 72rem) 69rem, 100vw" className="mt-6 max-h-[36rem] w-full rounded-lg object-cover" />
 
       <div className="mt-10 grid gap-12 lg:grid-cols-[1.7fr_1fr] lg:gap-16">
         <div>
@@ -112,6 +115,11 @@ export default async function EventPage({
             <Button asChild variant="outline">
               <Link href="/volunteer">Volunteer at the next one</Link>
             </Button>
+            {event.slug.startsWith("run-for-sindhu-") && (
+              <Button asChild variant="outline">
+                <Link href="/run-for-sindhu">About Run for Sindhu</Link>
+              </Button>
+            )}
           </div>
         </aside>
       </div>

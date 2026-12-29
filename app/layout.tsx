@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://sarvsewabharat.org"),
   title: {
     default: "Sarv Sewa Sashktikarn Sangthan | NGO in India",
-    template: "%s | Sarv Sewa Sashktikarn Sangthan",
+    template: "%s | Sarv Sewa",
   },
   description: "Sarv Sewa Sashktikarn Sangthan is a leading NGO in India dedicated to education, sports, health, and environmental initiatives. Join us in making a difference.",
   keywords: [

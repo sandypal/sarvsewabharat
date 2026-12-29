@@ -57,6 +57,7 @@ export default function PhotoStrip() {
                     src={p.src}
                     alt=""
                     placeholder="blur"
+                    sizes="(min-width: 64rem) 38vw, 68vw"
                     className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </button>

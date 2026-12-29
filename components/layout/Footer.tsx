@@ -13,6 +13,7 @@ const groups = [
       { name: "Founder's message", href: "/founders-message" },
       { name: "Initiatives", href: "/initiatives" },
       { name: "Events", href: "/events" },
+      { name: "Run for Sindhu", href: "/run-for-sindhu" },
       { name: "Gallery", href: "/gallery" },
       { name: "Transparency", href: "/transparency" },
     ],
@@ -41,7 +42,7 @@ export default function Footer() {
     <footer className="border-t border-border text-sm">
       <div className="mx-auto grid max-w-[80rem] gap-10 px-5 py-14 sm:px-6 lg:grid-cols-[1.2fr_2fr_1.2fr]">
         <div>
-          <Image src={logo} alt="" className="size-16 rounded-full" />
+          <Image src={logo} alt="" sizes="4rem" className="size-16 rounded-full" />
           <p className="mt-3 text-base font-semibold">{site.name}</p>
           <p lang="hi" className="text-muted-foreground">{site.tagline}</p>
           <SocialLinks className="mt-5" />

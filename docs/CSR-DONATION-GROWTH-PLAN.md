@@ -441,13 +441,16 @@ RewriteRule ^ https://sarvsewabharat.org%{REQUEST_URI} [R=301,L]
 
 ### Phase 3: traffic (February–March)
 
-- [ ] New titles, structured data and branded 404
+- [x] New titles, structured data and branded 404 (in code, not deployed)
+- [ ] Make the host serve the new 404 page: check that `ErrorDocument 404 /404.html` is in the site's `.htaccess`
+- [ ] Add `Event` structured data when the next event has an exact date
 - [ ] Three impact stories and four guides
 - [ ] Publish the Shiksha Sankalp closing report; launch Shakti Sankalp
 - [ ] Live totals for each cause (needs backend)
-- [ ] Permanent Run for Sindhu page
+- [x] Permanent Run for Sindhu page (in code, not deployed)
+- [ ] Give the first three runs their own facts, results and photos
 - [ ] Ad Grants application
-- [ ] Smaller images for phones; remove unused packages and animation code
+- [x] Smaller images for phones; two unused packages removed. Always deploy with `npm run build`, not `next build`, or photos will be missing
 
 ### Phase 4: grow (April onwards)
 

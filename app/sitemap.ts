@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { eventsList, initiativesList } from "@/lib/events-data";
+import { eventsList, initiativesList, sharedPage } from "@/lib/events-data";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -14,11 +14,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/csr/",
     "/transparency/",
     "/events/",
-    ...eventsList.map((e) => `/events/${e.slug}/`),
+    "/run-for-sindhu/",
+    ...eventsList.filter((e) => !sharedPage(e.slug)).map((e) => `/events/${e.slug}/`),
     "/gallery/",
     "/volunteer/",
     "/donate/",
     "/contact/",
   ];
-  return paths.map((path) => ({ url: `${site.url}${path}`, lastModified: new Date() }));
+  // No lastModified: the build date is not when a page changed, and search engines ignore dates they cannot trust.
+  return paths.map((path) => ({ url: `${site.url}${path}` }));
 }

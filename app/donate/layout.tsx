@@ -3,8 +3,8 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Donate",
-    description: "Support Sarv Sewa Sashktikarn Sangthan. Your donation funds education, health camps, blood donation drives, and women empowerment programs. 80G tax exemption available.",
+    title: "Donate to an NGO in Punjab, 80G Receipt",
+    description: "Donate online, by UPI or by bank transfer to support students, blood donors and women's skills training. 80G receipt available when you give your PAN.",
     path: "/donate/",
     shareTitle: "Donate | Sarv Sewa Sashktikarn Sangthan",
     shareDescription: "Support students, blood donors and women learning new skills. Choose a cause and donate online, by UPI or by bank transfer.",

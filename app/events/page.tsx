@@ -8,7 +8,7 @@ import { eventsList, isUpcoming } from "@/lib/events-data";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Events",
+  title: "Community Runs and Cricket in Chandigarh",
   description: "Discover upcoming events by Sarv Sewa Sashktikarn Sangthan — marathons, cricket tournaments, blood donation camps, tree plantation drives and more.",
   path: "/events/",
   shareTitle: "Events | Sarv Sewa Sashktikarn Sangthan",

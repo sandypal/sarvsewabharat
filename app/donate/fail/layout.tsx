@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Payment not completed",
+    title: "Payment not completed | Sarv Sewa",
     description: "Donation status page for Sarv Sewa Sashktikarn Sangthan.",
     path: "/donate/fail/",
   }),

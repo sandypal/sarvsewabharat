@@ -31,7 +31,7 @@ export default function GalleryAlbums() {
           <article key={a.id} className={i === 0 && category === "All" ? "md:col-span-2" : ""}>
             {a.images.length > 0 && (
               <button type="button" onClick={() => setAlbum(a)} aria-label={`Open photos: ${a.title}`} className="block w-full cursor-pointer overflow-hidden rounded-lg">
-                <Image src={a.images[0]} alt="" placeholder="blur" className={`w-full object-cover ${i === 0 && category === "All" ? "aspect-video sm:aspect-[1350/365]" : "aspect-[3/2]"}`} />
+                <Image src={a.images[0]} alt="" placeholder="blur" sizes={i === 0 && category === "All" ? "(min-width: 72rem) 69rem, 100vw" : "(min-width: 48rem) 34rem, 100vw"} className={`w-full object-cover ${i === 0 && category === "All" ? "aspect-video sm:aspect-[1350/365]" : "aspect-[3/2]"}`} />
               </button>
             )}
             <h2 className="mt-4 text-2xl font-bold leading-snug">{a.title}</h2>
