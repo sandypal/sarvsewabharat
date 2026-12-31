@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { track } from "@/lib/analytics";
 import { startDonation } from "@/lib/api";
 import { causes, isCause } from "@/lib/causes";
+import { cleanFundraiser } from "@/lib/fundraiser";
 import { rememberDonation } from "@/lib/last-donation";
 import { indianStates } from "@/lib/states";
 import { rupees } from "@/lib/utils";
@@ -23,7 +24,7 @@ export type Impacts = Record<string, { amount: number; impact: string }[]>;
 const empty = { name: "", email: "", phone: "", pan: "", city: "", state: "", message: "" };
 type Key = keyof typeof empty | "cause" | "amount";
 
-function DonateForm({ impacts, initialCause, initialAmount = 1000 }: { impacts: Impacts; initialCause: string; initialAmount?: number }) {
+function DonateForm({ impacts, initialCause, initialAmount = 1000, fundraiser = "" }: { impacts: Impacts; initialCause: string; initialAmount?: number; fundraiser?: string }) {
   const [amount, setAmount] = useState(String(initialAmount));
   const [other, setOther] = useState(!presets.includes(initialAmount));
   const [cause, setCause] = useState(initialCause);
@@ -71,6 +72,7 @@ function DonateForm({ impacts, initialCause, initialAmount = 1000 }: { impacts: 
     setSending(true);
     const result = await startDonation({
       ...form,
+      message: [fundraiser && `Fundraiser: ${fundraiser}`, form.message].filter(Boolean).join("\n"),
       pan: wantsReceipt ? form.pan : "",
       city: wantsReceipt ? form.city : "",
       state: wantsReceipt ? form.state : "",
@@ -78,7 +80,7 @@ function DonateForm({ impacts, initialCause, initialAmount = 1000 }: { impacts: 
       amount: value,
     });
     if (result.ok && result.data.payment_url) {
-      rememberDonation(cause, value);
+      rememberDonation(cause, value, fundraiser);
       track("payment_redirect", { cause, value, currency: "INR" });
       window.location.href = result.data.payment_url;
       return;
@@ -93,6 +95,11 @@ function DonateForm({ impacts, initialCause, initialAmount = 1000 }: { impacts: 
 
   return (
     <form onSubmit={submit} onChange={trackStart} noValidate className="space-y-7">
+      {fundraiser && (
+        <p className="rounded-md bg-secondary px-4 py-3 text-secondary-foreground!">
+          You&apos;re giving through a supporter&apos;s fundraiser: <strong>{fundraiser}</strong>
+        </p>
+      )}
       <fieldset>
         <legend className="text-2xl font-bold">Choose an amount</legend>
         <div className="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
@@ -211,7 +218,8 @@ function DonateFormFromUrl({ impacts }: { impacts: Impacts }) {
   const initial = isCause(requested) ? requested! : "";
   const linked = params.get("amount") ?? "";
   const amount = /^[1-9]\d{0,6}$/.test(linked) ? Number(linked) : undefined;
-  return <DonateForm key={`${initial}-${amount}`} impacts={impacts} initialCause={initial} initialAmount={amount} />;
+  const fundraiser = cleanFundraiser(params.get("fundraiser"));
+  return <DonateForm key={`${initial}-${amount}`} impacts={impacts} initialCause={initial} initialAmount={amount} fundraiser={fundraiser} />;
 }
 
 export default function DonateFormLoader({ impacts }: { impacts: Impacts }) {

@@ -10,6 +10,7 @@ import WhoWeAre from "@/components/home/WhoWeAre";
 import CtaBand from "@/components/site/CtaBand";
 import JsonLd from "@/components/site/JsonLd";
 import { Button } from "@/components/ui/button";
+import { languageAlternates } from "@/lib/languages";
 import { pageMetadata } from "@/lib/seo";
 import { site, socials } from "@/lib/site";
 
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     title: "Sarv Sewa Sashktikarn Sangthan: NGO in Ludhiana, Punjab",
     description: "A volunteer-led NGO in Ludhiana, Punjab, supporting students, blood donors and women learning new skills. CSR-1, 12A and 80G registered. Donate or volunteer.",
     path: "/",
+    languages: languageAlternates,
     shareTitle: "Sarv Sewa Sashktikarn Sangthan: NGO in Ludhiana, Punjab",
     shareDescription: "Empowering communities through education, sports, health, and environmental initiatives across India. Join us in making a difference.",
   }),

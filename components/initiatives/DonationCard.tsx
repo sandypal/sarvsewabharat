@@ -75,6 +75,10 @@ export default function DonationCard({ slug, name, campaign, csr }: { slug: stri
         80G receipt available when you give your PAN.
         {campaign && ` Totals updated ${formatDay(campaign.updated)}.`}
       </p>
+      <p className="mt-3 border-t border-green-200 pt-3 text-sm">
+        Birthday, run or college event?{" "}
+        <Link href="/fundraise" className="font-semibold text-primary underline underline-offset-4">Start a fundraiser</Link>
+      </p>
       {csr && (
         <p className="mt-3 border-t border-green-200 pt-3 text-sm">
           Giving as a company?{" "}

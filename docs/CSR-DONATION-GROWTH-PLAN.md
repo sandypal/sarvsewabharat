@@ -454,10 +454,14 @@ RewriteRule ^ https://sarvsewabharat.org%{REQUEST_URI} [R=301,L]
 
 ### Phase 4: grow (April onwards)
 
-- [ ] Monthly giving and supporter fundraiser pages
+- [x] Supporter fundraiser page and links (in code, not deployed)
+- [ ] In Analytics, add `fundraiser` to the redacted URL query parameters, because names can appear in these links
+- [ ] Monthly giving (needs the payment API; see `docs/PAYMENT-API-REQUESTS.md`)
 - [ ] Campaigns for the remaining initiatives, one at a time
 - [ ] Annual report for 2026–27
-- [ ] Hindi and Punjabi pages
+- [x] Hindi and Punjabi pages written, hidden until reviewed
+- [ ] A fluent speaker checks both, then set `languagesReviewed` to `true` in `lib/languages.ts`
+- [x] Monthly review template: `docs/MONTHLY-REVIEW.md`
 - [ ] Monthly review: keep what brings enquiries or donations, stop what does not
 
 ## 9. Checks before each release

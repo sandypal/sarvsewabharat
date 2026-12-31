@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { eventsList, initiativesList, sharedPage } from "@/lib/events-data";
+import { languages, languagesReviewed } from "@/lib/languages";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -19,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/gallery/",
     "/volunteer/",
     "/donate/",
+    "/fundraise/",
+    ...(languagesReviewed ? [languages.hi.path, languages.pa.path] : []),
     "/contact/",
   ];
   // No lastModified: the build date is not when a page changed, and search engines ignore dates they cannot trust.

@@ -3,6 +3,7 @@ import Link from "next/link";
 import logo from "@/assets/images/logo.webp";
 import Registrations from "@/components/site/Registrations";
 import SocialLinks from "@/components/site/SocialLinks";
+import { languages, languagesReviewed } from "@/lib/languages";
 import { site } from "@/lib/site";
 
 const groups = [
@@ -22,6 +23,7 @@ const groups = [
     title: "Get involved",
     links: [
       { name: "Donate", href: "/donate" },
+      { name: "Start a fundraiser", href: "/fundraise" },
       { name: "CSR partnerships", href: "/csr" },
       { name: "Volunteer", href: "/volunteer" },
       { name: "Contact us", href: "/contact" },
@@ -46,6 +48,15 @@ export default function Footer() {
           <p className="mt-3 text-base font-semibold">{site.name}</p>
           <p lang="hi" className="text-muted-foreground">{site.tagline}</p>
           <SocialLinks className="mt-5" />
+          {languagesReviewed && (
+            <ul className="mt-3 flex gap-5">
+              {(["hi", "pa"] as const).map((code) => (
+                <li key={code}>
+                  <Link href={languages[code].path} lang={code} hrefLang={code} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">{languages[code].name}</Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           {groups.map((g) => (

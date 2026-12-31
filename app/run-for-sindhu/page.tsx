@@ -74,6 +74,7 @@ export default function RunForSindhuPage() {
               <div className="mt-5 grid gap-3">
                 <Button asChild><Link href={next ? `/events/${next.slug}` : "/contact"}>{next ? "See details" : "Ask about the next run"}</Link></Button>
                 <Button asChild variant="outline"><Link href="/donate?cause=run-for-sindhu">Donate to the run</Link></Button>
+                <Button asChild variant="outline"><Link href="/fundraise">Raise money as you run</Link></Button>
               </div>
             </section>
             <section>

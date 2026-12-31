@@ -30,6 +30,8 @@ export function pageMetadata({
   shareDescription = description,
   image = defaultImage,
   canonical = path,
+  locale = "en_IN",
+  languages,
 }: {
   title: string;
   description: string;
@@ -40,14 +42,17 @@ export function pageMetadata({
   image?: ShareImage;
   /** Set only when another page is the main version of this content. */
   canonical?: string;
+  locale?: string;
+  /** Versions of this page in other languages. */
+  languages?: Record<string, string>;
 }): Metadata {
   return {
     title,
     description,
-    alternates: { canonical },
+    alternates: { canonical, languages },
     openGraph: {
       type: "website",
-      locale: "en_IN",
+      locale,
       siteName: site.name,
       url: path,
       title: shareTitle,

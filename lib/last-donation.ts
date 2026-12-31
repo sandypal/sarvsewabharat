@@ -2,10 +2,10 @@ import { useSyncExternalStore } from "react";
 
 const KEY = "last-donation";
 
-/** Remembers the cause and amount in this tab, so a failed payment can be tried again. No personal details. */
-export function rememberDonation(cause: string, amount: number) {
+/** Remembers the cause, amount and fundraiser in this tab, so a failed payment can be tried again. No donor details. */
+export function rememberDonation(cause: string, amount: number, fundraiser = "") {
   try {
-    sessionStorage.setItem(KEY, new URLSearchParams({ cause, amount: String(amount) }).toString());
+    sessionStorage.setItem(KEY, new URLSearchParams({ cause, amount: String(amount), ...(fundraiser && { fundraiser }) }).toString());
   } catch {
     // Storage can be blocked. The donor then starts from an empty form.
   }
